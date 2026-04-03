@@ -4,6 +4,7 @@ torch.backends.cuda.matmul.allow_tf32 = True
 
 
 import copy
+import time
 import warnings
 from datetime import timedelta
 from typing import List, Optional, Tuple, Union
@@ -44,10 +45,58 @@ else:
     best_fit_attn_implementation = "eager"
 
 
+def prune_vision_tokens_svd(features, target_tokens, min_tokens=4):
+    """
+    Prune vision tokens using SVD-based leverage scores to retain essential variance.
+    
+    Args:
+        features: [num_tokens, hidden_size] tensor
+        target_tokens: Number of tokens to keep
+        min_tokens: Minimum number of tokens to keep
+    
+    Returns:
+        Pruned features tensor
+    """
+    if target_tokens is None or features.shape[0] <= target_tokens:
+        return features
+    
+    if features.shape[0] <= min_tokens:
+        return features
+    
+    device = features.device
+    dtype = features.dtype
+    features_float = features.float()
+    
+    # Perform SVD
+    U, S, Vh = torch.linalg.svd(features_float, full_matrices=False)
+    
+    # Calculate variance explained
+    var = S ** 2
+    total_var = var.sum()
+    cum_var = torch.cumsum(var, 0) / total_var
+    
+    # Find number of components to explain 99% variance
+    k = min((cum_var >= 0.99).nonzero(as_tuple=True)[0][0].item() + 1 if (cum_var >= 0.99).any() else features.shape[1], features.shape[1])
+    
+    # Calculate leverage scores
+    U_trunc = U[:, :k]
+    leverages = torch.sum(U_trunc ** 2, dim=1) / k
+    
+    # Select top target_tokens based on leverage scores
+    sorted_lev, indices = torch.sort(leverages, descending=True)
+    m = min(target_tokens, features.shape[0])
+    
+    keep_indices = indices[:m]
+    keep_indices = torch.sort(keep_indices)[0]  # Maintain relative order
+    
+    pruned_features = features[keep_indices]
+    return pruned_features
+
+
 @register_model("llava")
 class Llava(lmms):
     """
-    Llava Model
+    Llava Model with optional SVD-based token pruning
     """
 
     def __init__(
@@ -64,11 +113,33 @@ class Llava(lmms):
         tie_weights: bool = True,
         truncate_context=False,  # whether to truncate the context in generation, set it False for LLaVA-1.6
         customized_config=None,  # ends in json
+        svd_token=None,  # SVD token pruning: number of tokens to keep, or None to disable
         **kwargs,
     ) -> None:
         super().__init__()
+        
+        # Handle svd_token parameter
+        if svd_token is not None:
+            try:
+                self.svd_token = int(svd_token)
+                eval_logger.info(f"SVD token pruning enabled: keeping {self.svd_token} tokens")
+            except (ValueError, TypeError):
+                self.svd_token = None
+                eval_logger.info("SVD token pruning disabled")
+        else:
+            self.svd_token = None
+        
+        # Remove svd_token from kwargs if present (for backward compatibility)
+        kwargs.pop('svd_token', None)
+        
         # Do not use kwargs for now
         assert kwargs == {}, f"Unexpected kwargs: {kwargs}"
+        
+        # Initialize metrics tracking
+        self._latencies = []
+        self._gpu_peaks = []
+        self._start_time = None
+        self._total_samples = 0
 
         accelerator_kwargs = InitProcessGroupKwargs(timeout=timedelta(weeks=52))
         accelerator = Accelerator(kwargs_handlers=[accelerator_kwargs])
@@ -104,6 +175,10 @@ class Llava(lmms):
         self.model.eval()
         if tie_weights:
             self.model.tie_weights()
+        
+        # Apply SVD token pruning hook if enabled
+        if self.svd_token is not None:
+            self._apply_svd_pruning_hook()
 
         self.truncation = truncation
         self.batch_size_per_gpu = int(batch_size)
@@ -142,6 +217,43 @@ class Llava(lmms):
             self.model.to(self._device)
             self._rank = 0
             self._world_size = 1
+    
+    def _apply_svd_pruning_hook(self):
+        """Apply SVD token pruning hook to the model's encode_images method."""
+        model = self.model
+        target_tokens = self.svd_token
+        
+        # Check if model has encode_images method (LLaVA models typically have this)
+        if hasattr(model, 'encode_images'):
+            original_encode_images = model.encode_images
+            
+            def encode_images_with_svd(images):
+                image_features = original_encode_images(images)
+                # Apply SVD pruning to each image's features
+                if image_features.dim() == 3:
+                    # [batch, num_tokens, hidden_size]
+                    pruned_features = []
+                    for i in range(image_features.shape[0]):
+                        pruned = prune_vision_tokens_svd(image_features[i], target_tokens)
+                        pruned_features.append(pruned)
+                    # Pad to same length for batching
+                    max_len = max(f.shape[0] for f in pruned_features)
+                    padded_features = []
+                    for f in pruned_features:
+                        if f.shape[0] < max_len:
+                            padding = torch.zeros(max_len - f.shape[0], f.shape[1], device=f.device, dtype=f.dtype)
+                            f = torch.cat([f, padding], dim=0)
+                        padded_features.append(f)
+                    image_features = torch.stack(padded_features, dim=0)
+                elif image_features.dim() == 2:
+                    # [num_tokens, hidden_size]
+                    image_features = prune_vision_tokens_svd(image_features, target_tokens)
+                return image_features
+            
+            model.encode_images = encode_images_with_svd
+            eval_logger.info(f"Applied SVD pruning hook to encode_images (target: {target_tokens} tokens)")
+        else:
+            eval_logger.warning("Model does not have encode_images method, SVD pruning will not be applied")
 
     @property
     def config(self):
@@ -176,6 +288,39 @@ class Llava(lmms):
         if self.tokenizer.padding_side == "left":
             input_ids = torch.flip(input_ids, [1])
         return input_ids
+
+    def reset_metrics(self):
+        """Reset metrics tracking for a new evaluation run."""
+        self._latencies = []
+        self._gpu_peaks = []
+        self._start_time = time.time()
+        self._total_samples = 0
+        if torch.cuda.is_available():
+            torch.cuda.reset_peak_memory_stats()
+    
+    def get_metrics(self):
+        """Get aggregated metrics from the evaluation run."""
+        total_wall_time = time.time() - self._start_time if self._start_time else 0
+        avg_latency = sum(self._latencies) / len(self._latencies) if self._latencies else 0
+        max_gpu_peak = max(self._gpu_peaks) if self._gpu_peaks else 0
+        fps = self._total_samples / total_wall_time if total_wall_time > 0 else 0
+        
+        return {
+            "avg_latency_seconds": avg_latency,
+            "gpu_peak_memory_mb": max_gpu_peak,
+            "fps": fps,
+            "total_wall_time_seconds": total_wall_time,
+            "total_samples": self._total_samples,
+            "svd_token": self.svd_token if self.svd_token else "disabled"
+        }
+    
+    def _record_sample_metrics(self, latency, batch_size=1):
+        """Record metrics for a sample/batch."""
+        self._latencies.append(latency)
+        self._total_samples += batch_size
+        if torch.cuda.is_available():
+            gpu_peak = torch.cuda.max_memory_allocated() / (1024 * 1024)  # Convert to MB
+            self._gpu_peaks.append(gpu_peak)
 
     @property
     def batch_size(self):
@@ -288,6 +433,9 @@ class Llava(lmms):
 
     def generate_until(self, requests: List[Instance]) -> List[str]:
         res = []
+        
+        # Reset metrics at the start of evaluation
+        self.reset_metrics()
 
         def _collate(x):
             # the negative sign on len(toks) sorts descending - this has a few advantages:
@@ -307,6 +455,8 @@ class Llava(lmms):
         num_iters = len(requests) // self.batch_size if len(requests) % self.batch_size == 0 else len(requests) // self.batch_size + 1
         pbar = tqdm(total=num_iters, disable=(self.rank != 0), desc="Model Responding")
         for chunk in chunks:
+            batch_start_time = time.time()
+            
             contexts, all_gen_kwargs, doc_to_visual, doc_id, task, split = zip(*chunk)
             task = task[0]
             split = split[0]
@@ -421,6 +571,11 @@ class Llava(lmms):
             #             text_outputs = text_outputs.split(term)[0]
             res.extend(text_outputs)
             self.cache_hook.add_partial("generate_until", (context, gen_kwargs), text_outputs)
+            
+            # Record metrics for this batch
+            batch_latency = time.time() - batch_start_time
+            self._record_sample_metrics(batch_latency, len(text_outputs))
+            
             pbar.update(1)
             # reorder this group of results back to original unsorted form
         res = re_ords.get_original(res)

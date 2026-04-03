@@ -43,6 +43,100 @@ from lmms_eval.utils import (
 )
 
 
+def save_evaluation_summary_txt(results, args, output_path):
+    """
+    Save evaluation results summary to a txt file.
+    
+    Args:
+        results: Dictionary containing evaluation results
+        args: Parsed command line arguments
+        output_path: Path to save the txt file
+    """
+    import os
+    from datetime import datetime
+    
+    # Create output directory if it doesn't exist
+    if output_path:
+        os.makedirs(output_path, exist_ok=True)
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        svd_token_str = args.svd_token if hasattr(args, 'svd_token') else "no"
+        txt_filename = f"eval_summary_{args.tasks}_{svd_token_str}_{timestamp}.txt"
+        txt_path = os.path.join(output_path, txt_filename)
+    else:
+        return
+    
+    with open(txt_path, 'w') as f:
+        f.write("=" * 70 + "\n")
+        f.write("LMMS-EVAL EVALUATION SUMMARY\n")
+        f.write("=" * 70 + "\n\n")
+        
+        # Parameters section
+        f.write("PARAMETERS:\n")
+        f.write("-" * 40 + "\n")
+        f.write(f"Model: {args.model}\n")
+        f.write(f"Model Args: {args.model_args}\n")
+        f.write(f"Tasks: {args.tasks}\n")
+        f.write(f"SVD Token: {getattr(args, 'svd_token', 'no')}\n")
+        f.write(f"Batch Size: {args.batch_size}\n")
+        f.write(f"Limit: {args.limit}\n")
+        f.write(f"Num Fewshot: {args.num_fewshot}\n")
+        f.write(f"Date: {results.get('date', 'N/A')}\n")
+        f.write(f"LMMs-Eval Version: {results.get('lmms_eval_version', 'N/A')}\n")
+        f.write("\n")
+        
+        # Model Metrics section (latency, GPU peak, FPS, wall time)
+        f.write("PERFORMANCE METRICS:\n")
+        f.write("-" * 40 + "\n")
+        model_metrics = results.get('model_metrics', {})
+        f.write(f"Average Latency: {model_metrics.get('avg_latency_seconds', 0):.4f} seconds\n")
+        f.write(f"GPU Peak Memory: {model_metrics.get('gpu_peak_memory_mb', 0):.2f} MB\n")
+        f.write(f"FPS: {model_metrics.get('fps', 0):.4f}\n")
+        f.write(f"Total Wall Time: {model_metrics.get('total_wall_time_seconds', 0):.2f} seconds\n")
+        f.write(f"Total Samples: {model_metrics.get('total_samples', 0)}\n")
+        f.write(f"SVD Token Setting: {model_metrics.get('svd_token', 'disabled')}\n")
+        f.write("\n")
+        
+        # Evaluation Results section
+        f.write("EVALUATION RESULTS:\n")
+        f.write("-" * 40 + "\n")
+        if 'results' in results:
+            for task_name, task_results in results['results'].items():
+                f.write(f"\nTask: {task_name}\n")
+                for metric_name, metric_value in task_results.items():
+                    if isinstance(metric_value, float):
+                        f.write(f"  {metric_name}: {metric_value:.4f}\n")
+                    else:
+                        f.write(f"  {metric_name}: {metric_value}\n")
+        f.write("\n")
+        
+        # Throughput section
+        f.write("THROUGHPUT:\n")
+        f.write("-" * 40 + "\n")
+        throughput = results.get('throughput', {})
+        f.write(f"Total Gen Tokens: {throughput.get('total_gen_tokens', 0)}\n")
+        f.write(f"Total Elapsed Time: {throughput.get('total_elapsed_time', 0):.2f} seconds\n")
+        f.write(f"Avg Speed: {throughput.get('avg_speed', 0):.2f} tokens/s\n")
+        if 'avg_latency' in throughput:
+            f.write(f"Avg Latency (throughput): {throughput.get('avg_latency', 0):.4f} seconds\n")
+        f.write("\n")
+        
+        # Configuration section
+        f.write("CONFIGURATION:\n")
+        f.write("-" * 40 + "\n")
+        config = results.get('config', {})
+        for key, value in config.items():
+            if key != 'resolved_cli_args':
+                f.write(f"{key}: {value}\n")
+        f.write("\n")
+        
+        f.write("=" * 70 + "\n")
+        f.write("END OF SUMMARY\n")
+        f.write("=" * 70 + "\n")
+    
+    eval_logger.info(f"Evaluation summary saved to: {txt_path}")
+    return txt_path
+
+
 def _int_or_none_list_arg_type(min_len: int, max_len: int, defaults: str, value: str, split_char: str = ","):
     def parse_value(item):
         item = item.strip().lower()
@@ -397,6 +491,14 @@ def parse_eval_args() -> tuple[argparse.ArgumentParser, argparse.Namespace]:
         help="Maximum total tokens (input+output+reasoning). Evaluation stops gracefully when exceeded. Disabled by default.",
     )
 
+    # SVD Token Pruning
+    parser.add_argument(
+        "--svd_token",
+        type=str,
+        default="no",
+        help="Number of tokens to keep after SVD pruning. Use 'no' to disable SVD pruning (default: 'no'). Example: --svd_token 32",
+    )
+
     # Power Analysis arguments
     parser.add_argument(
         "--power-analysis",
@@ -679,9 +781,20 @@ def cli_evaluate_single(args: Union[argparse.Namespace, None] = None) -> None:
     request_caching_args = request_caching_arg_to_dict(cache_requests=args.cache_requests)
     datetime_str = utils.get_datetime_str(timezone=args.timezone)
 
+    # Append svd_token to model_args if specified and set environment variable
+    model_args = args.model_args if args.model_args else ""
+    if hasattr(args, 'svd_token') and args.svd_token and args.svd_token.lower() != "no":
+        model_args = f"{model_args},svd_token={args.svd_token}" if model_args else f"svd_token={args.svd_token}"
+        # Set environment variable for LLaVA model's llava_arch.py to read
+        os.environ['SVD_TOKEN'] = str(args.svd_token)
+        eval_logger.info(f"SVD token pruning enabled with {args.svd_token} tokens")
+    else:
+        os.environ['SVD_TOKEN'] = 'no'
+        eval_logger.info("SVD token pruning disabled")
+
     results = evaluator.simple_evaluate(
         model=args.model,
-        model_args=args.model_args,
+        model_args=model_args,
         tasks=task_names,
         num_fewshot=args.num_fewshot,
         batch_size=args.batch_size,
@@ -754,6 +867,9 @@ def cli_evaluate_single(args: Union[argparse.Namespace, None] = None) -> None:
 
         if evaluation_tracker.push_results_to_hub or evaluation_tracker.push_samples_to_hub:
             evaluation_tracker.recreate_metadata_card()
+        
+        # Save evaluation summary to txt file
+        save_evaluation_summary_txt(results, args, args.output_path)
 
         return results, samples
     return None, None
