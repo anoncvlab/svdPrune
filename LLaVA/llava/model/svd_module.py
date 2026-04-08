@@ -1,6 +1,6 @@
 import torch
 
-def prune_vision_tokens(features, target_tokens=64, epsilon=0.8, min_tokens=4):
+def prune_vision_tokens(features, target_tokens=64, epsilon=0.8, min_tokens=4, return_indices=False):
     """
     Prune vision tokens using SVD-based leverage scores to retain essential variance.
     Adapted from activation map compression idea via tensor decomposition.
@@ -10,9 +10,12 @@ def prune_vision_tokens(features, target_tokens=64, epsilon=0.8, min_tokens=4):
         target_tokens: Target number of tokens to keep (if specified, overrides epsilon)
         epsilon: Variance threshold for epsilon-based pruning
         min_tokens: Minimum tokens to preserve
+        return_indices: If True, return (pruned_features, keep_indices)
+        
     
     Returns:
         pruned_features: Pruned token tensor
+        keep_indices: (only if return_indices=True) indices of kept tokens
     """
     
     # If target_tokens is specified, use it directly
@@ -41,11 +44,15 @@ def prune_vision_tokens(features, target_tokens=64, epsilon=0.8, min_tokens=4):
         print(f"[SVD PRUNING] Reducing vision tokens: {features.shape[0]} → {m} tokens (keeping top-{m} by leverage score)")
 
         pruned_features = features[keep_indices]
+        if return_indices:
+            return pruned_features, keep_indices
         return pruned_features
     
     # Original epsilon-based pruning
     if features.shape[0] <= min_tokens:
         print(f"[SVD PRUNING] Skipping pruning: {features.shape[0]} tokens <= min_tokens={min_tokens}")
+        if return_indices:
+            return features, torch.arange(features.shape[0], device=features.device)
         return features
 
     device = features.device
@@ -74,4 +81,6 @@ def prune_vision_tokens(features, target_tokens=64, epsilon=0.8, min_tokens=4):
 
     pruned_features = features[keep_indices]
 
+    if return_indices:
+        return pruned_features, keep_indices
     return pruned_features

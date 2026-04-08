@@ -60,7 +60,9 @@ def save_evaluation_summary_txt(results, args, output_path):
         os.makedirs(output_path, exist_ok=True)
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
         svd_token_str = args.svd_token if hasattr(args, 'svd_token') else "no"
-        txt_filename = f"eval_summary_{args.tasks}_{svd_token_str}_{timestamp}.txt"
+        llm_layer_str = args.llm_layer if hasattr(args, 'llm_layer') else "no"
+        svd_llm_token_str = args.svd_llm_token if hasattr(args, 'svd_llm_token') else "no"
+        txt_filename = f"eval_summary_{args.tasks}_{svd_token_str}_llm{llm_layer_str}_llmtok{svd_llm_token_str}_{timestamp}.txt"
         txt_path = os.path.join(output_path, txt_filename)
     else:
         return
@@ -77,6 +79,8 @@ def save_evaluation_summary_txt(results, args, output_path):
         f.write(f"Model Args: {args.model_args}\n")
         f.write(f"Tasks: {args.tasks}\n")
         f.write(f"SVD Token: {getattr(args, 'svd_token', 'no')}\n")
+        f.write(f"LLM Layer SVD: {getattr(args, 'llm_layer', 'no')}\n")
+        f.write(f"SVD LLM Token: {getattr(args, 'svd_llm_token', 'no')}\n")
         f.write(f"Batch Size: {args.batch_size}\n")
         f.write(f"Limit: {args.limit}\n")
         f.write(f"Num Fewshot: {args.num_fewshot}\n")
@@ -498,6 +502,18 @@ def parse_eval_args() -> tuple[argparse.ArgumentParser, argparse.Namespace]:
         default="no",
         help="Number of tokens to keep after SVD pruning. Use 'no' to disable SVD pruning (default: 'no'). Example: --svd_token 32",
     )
+    parser.add_argument(
+        "--llm_layer",
+        type=str,
+        default="no",
+        help="LLM layer after which to apply SVD vision token pruning. Use 'no' to disable (default: 'no'). Example: --llm_layer 4",
+    )
+    parser.add_argument(
+        "--svd_llm_token",
+        type=str,
+        default="no",
+        help="Number of vision tokens to keep after LLM-layer SVD pruning. Use 'no' to disable (default: 'no'). Example: --svd_llm_token 128",
+    )
 
     # Power Analysis arguments
     parser.add_argument(
@@ -791,6 +807,17 @@ def cli_evaluate_single(args: Union[argparse.Namespace, None] = None) -> None:
     else:
         os.environ['SVD_TOKEN'] = 'no'
         eval_logger.info("SVD token pruning disabled")
+
+    # Set LLM layer SVD pruning environment variables
+    svd_llm_token_val = getattr(args, 'svd_llm_token', 'no') or 'no'
+    if hasattr(args, 'llm_layer') and args.llm_layer and args.llm_layer.lower() != "no" and svd_llm_token_val.lower() != 'no':
+        os.environ['SVD_LLM_LAYER'] = str(args.llm_layer)
+        os.environ['SVD_LLM_TOKEN'] = str(svd_llm_token_val)
+        eval_logger.info(f"LLM layer SVD pruning enabled: layer={args.llm_layer}, target_tokens={svd_llm_token_val}")
+    else:
+        os.environ.pop('SVD_LLM_LAYER', None)
+        os.environ.pop('SVD_LLM_TOKEN', None)
+        eval_logger.info("LLM layer SVD pruning disabled")
 
     results = evaluator.simple_evaluate(
         model=args.model,
