@@ -1,4 +1,4 @@
-# SVD-Based Vision Token Pruning for LLaVA
+# SVD-PRUNE: TRAINING-FREE TOKEN PRUNING FOR EFFICIENT VISION-LANGUAGE MODELS (under review)
 Authors: Yvon Apedo, Martyna Poreba, Michal Szczepanski, Samia Bouchafa 
 
 
