@@ -8,11 +8,10 @@ from typing import Any, Dict, List
 import numpy as np
 import yaml
 from huggingface_hub import snapshot_download
-from loguru import logger as eval_logger
-from PIL import Image
-
 from lmms_eval.llm_judge import get_server
 from lmms_eval.llm_judge.protocol import ServerConfig
+from loguru import logger as eval_logger
+from PIL import Image
 
 with open(Path(__file__).parent / "_default_template_yaml", "r") as f:
     raw_data = f.readlines()

@@ -7,7 +7,6 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
-
 from lmms_eval.models.model_utils.load_video import read_video
 
 

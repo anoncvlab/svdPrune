@@ -4,14 +4,13 @@ from typing import List, Optional, Tuple, Union
 import torch
 from accelerate import Accelerator, DistributedType
 from accelerate.state import AcceleratorState
-from tqdm import tqdm
-from transformers import AutoModelForCausalLM, AutoProcessor
-
 from lmms_eval import utils
 from lmms_eval.api.instance import Instance
 from lmms_eval.api.model import lmms
 from lmms_eval.api.registry import register_model
 from lmms_eval.models.model_utils.audio_processing import downsample_audio
+from tqdm import tqdm
+from transformers import AutoModelForCausalLM, AutoProcessor
 
 warnings.filterwarnings("ignore")
 

@@ -2,7 +2,6 @@ import os
 import unittest
 
 import pytest
-
 from lmms_eval.evaluator import simple_evaluate
 
 OPENROUTER_API_KEY = os.environ.get("OPENROUTER_API_KEY", "")

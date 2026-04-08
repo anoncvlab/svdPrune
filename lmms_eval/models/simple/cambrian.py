@@ -6,14 +6,13 @@ from typing import List, Optional, Tuple, Union
 
 import torch
 from accelerate import Accelerator, DistributedType
-from PIL import Image
-from tqdm import tqdm
-from transformers import PreTrainedTokenizer
-
 from lmms_eval import utils
 from lmms_eval.api.instance import Instance
 from lmms_eval.api.model import lmms
 from lmms_eval.api.registry import register_model
+from PIL import Image
+from tqdm import tqdm
+from transformers import PreTrainedTokenizer
 
 warnings.simplefilter("ignore", category=DeprecationWarning)
 warnings.filterwarnings("ignore")

@@ -8,9 +8,8 @@ import re
 from collections import defaultdict
 from typing import Optional
 
-from loguru import logger as eval_logger
-
 from lmms_eval.tasks.babyvision.prompt import build_judge_prompt
+from loguru import logger as eval_logger
 
 
 def _get_openai_client() -> Optional["OpenAI"]:

@@ -5,13 +5,12 @@ import re
 import sys
 import time
 
-import requests
-from loguru import logger as eval_logger
-
 import lmms_eval.tasks._task_utils.file_utils as file_utils
+import requests
 from lmms_eval.filters.extraction import ExtendedRegexFilter
 from lmms_eval.tasks._task_utils.default_template_yaml import load_default_template_yaml
 from lmms_eval.tasks.worldqa.worldqa_mc_evaluator import WorldQA_MC_Evaluator
+from loguru import logger as eval_logger
 
 NUM_SECONDS_TO_SLEEP = 5
 

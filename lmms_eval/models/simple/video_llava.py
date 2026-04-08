@@ -4,18 +4,16 @@ from typing import List, Optional, Tuple, Union
 import torch
 from accelerate import Accelerator, DistributedType, InitProcessGroupKwargs
 from accelerate.state import AcceleratorState
-from loguru import logger
-from tqdm import tqdm
-
 from lmms_eval.api.instance import Instance
 from lmms_eval.api.model import lmms
 from lmms_eval.api.registry import register_model
+from loguru import logger
+from tqdm import tqdm
 
 eval_logger = logger
 
-from transformers import VideoLlavaForConditionalGeneration, VideoLlavaProcessor
-
 from lmms_eval.models.model_utils.load_video import read_video
+from transformers import VideoLlavaForConditionalGeneration, VideoLlavaProcessor
 
 
 @register_model("video_llava")

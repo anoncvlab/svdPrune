@@ -4,9 +4,6 @@ from copy import deepcopy
 from typing import List, Tuple
 
 from accelerate import Accelerator, DistributedType
-from PIL import Image
-from tqdm import tqdm
-
 from lmms_eval.api.instance import GenerationResult, Instance, TokenCounts
 from lmms_eval.api.model import lmms
 from lmms_eval.api.registry import register_model
@@ -15,6 +12,8 @@ from lmms_eval.models.model_utils.media_encoder import (
     encode_image_to_bytes,
 )
 from lmms_eval.models.model_utils.usage_metrics import is_budget_exceeded, log_usage
+from PIL import Image
+from tqdm import tqdm
 
 NUM_SECONDS_TO_SLEEP = 5
 

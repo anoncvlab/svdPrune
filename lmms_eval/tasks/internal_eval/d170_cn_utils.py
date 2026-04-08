@@ -5,10 +5,9 @@ from pathlib import Path
 
 import requests
 import yaml
-from loguru import logger as eval_logger
-
 from lmms_eval.llm_judge import ServerConfig, get_server
 from lmms_eval.tasks._task_utils.file_utils import generate_submission_file
+from loguru import logger as eval_logger
 
 with open(Path(__file__).parent / "d170_cn.yaml", "r") as f:
     raw_data = f.readlines()

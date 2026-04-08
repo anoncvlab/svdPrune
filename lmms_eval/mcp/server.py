@@ -2,11 +2,10 @@ from __future__ import annotations
 
 from contextlib import asynccontextmanager
 
-from loguru import logger
-from mcp.server.fastmcp import FastMCP
-
 from lmms_eval.entrypoints.job_scheduler import JobScheduler
 from lmms_eval.mcp.tools import register_tools
+from loguru import logger
+from mcp.server.fastmcp import FastMCP
 
 
 @asynccontextmanager

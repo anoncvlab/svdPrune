@@ -2,11 +2,10 @@ import os
 import time
 
 import pandas as pd
+from lmms_eval.llm_judge import ServerConfig, get_server
 from loguru import logger as eval_logger
 from openai import AzureOpenAI, OpenAI
 from tqdm import tqdm
-
-from lmms_eval.llm_judge import ServerConfig, get_server
 
 
 class MathVerseEvaluator:

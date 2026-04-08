@@ -6,17 +6,16 @@ import torch
 from accelerate import Accelerator, DistributedType
 from accelerate.state import AcceleratorState
 from decord import VideoReader, cpu
-from loguru import logger as eval_logger
-from PIL import Image
-from torchvision.transforms.functional import to_pil_image
-from tqdm import tqdm
-from transformers import AutoProcessor
-
 from lmms_eval import utils
 from lmms_eval.api.instance import Instance
 from lmms_eval.api.model import lmms
 from lmms_eval.api.registry import register_model
 from lmms_eval.models.model_utils.media_encoder import encode_image_to_data_url
+from loguru import logger as eval_logger
+from PIL import Image
+from torchvision.transforms.functional import to_pil_image
+from tqdm import tqdm
+from transformers import AutoProcessor
 
 try:
     from transformers import Llama4ForConditionalGeneration

@@ -4,12 +4,11 @@ import time
 from pathlib import Path
 from typing import Callable, List, Optional, Tuple
 
-from loguru import logger as eval_logger
-from tqdm import tqdm
-
 from lmms_eval.api.instance import Instance
 from lmms_eval.api.model import lmms
 from lmms_eval.api.registry import register_model
+from loguru import logger as eval_logger
+from tqdm import tqdm
 
 
 def _as_bool(value) -> bool:

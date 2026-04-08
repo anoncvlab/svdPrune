@@ -4,9 +4,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import yaml
-from loguru import logger as eval_logger
-
 from lmms_eval.tasks._task_utils.video_loader import get_cache_dir, get_video
+from loguru import logger as eval_logger
 
 OPTIONS = ["A", "B", "C", "D", "E"]
 

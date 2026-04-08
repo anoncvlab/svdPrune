@@ -4,15 +4,14 @@ from typing import List, Optional, Tuple, Union
 import torch
 from accelerate import Accelerator, DistributedType
 from accelerate.state import AcceleratorState
-from torchvision.transforms.functional import to_pil_image
-from tqdm import tqdm
-from transformers import AutoProcessor, Idefics2ForConditionalGeneration
-
 from lmms_eval import utils
 from lmms_eval.api.instance import Instance
 from lmms_eval.api.model import lmms
 from lmms_eval.api.registry import register_model
 from lmms_eval.models.model_utils.load_video import load_video_decord
+from torchvision.transforms.functional import to_pil_image
+from tqdm import tqdm
+from transformers import AutoProcessor, Idefics2ForConditionalGeneration
 
 warnings.filterwarnings("ignore")
 

@@ -1,9 +1,6 @@
 import os
 import time
 
-from loguru import logger as eval_logger
-from openai import AzureOpenAI, OpenAI
-
 from lmms_eval.llm_judge import ServerConfig, get_server
 from lmms_eval.tasks.mmrefine.prompts import (
     EVAL_PROMPT_CORRECT,
@@ -11,6 +8,8 @@ from lmms_eval.tasks.mmrefine.prompts import (
     PARSING_PROMPT,
     REFINEMENT_PROMPT,
 )
+from loguru import logger as eval_logger
+from openai import AzureOpenAI, OpenAI
 
 
 class MMRefineEvaluator:

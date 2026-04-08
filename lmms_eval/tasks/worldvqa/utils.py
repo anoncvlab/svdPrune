@@ -2,8 +2,6 @@ import base64
 import io
 import os
 
-from PIL import Image
-
 from lmms_eval.tasks.worldqa.utils import (
     MultiChoiceRegexFilter,
     worldq_gen_gpt_eval,
@@ -20,6 +18,7 @@ from lmms_eval.tasks.worldqa.utils import (
     worldqa_process_results,
     worldqa_process_results_mc,
 )
+from PIL import Image
 
 
 def worldvqa_doc_to_visual(doc):

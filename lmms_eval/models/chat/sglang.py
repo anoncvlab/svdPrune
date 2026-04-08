@@ -20,16 +20,15 @@ from typing import TYPE_CHECKING, Any, List, Optional, Tuple
 
 import numpy as np
 from accelerate import Accelerator, DistributedType
-from PIL import Image
-from sglang import Engine
-from transformers import AutoConfig, AutoProcessor
-
 from lmms_eval.api.instance import GenerationResult, Instance, TokenCounts
 from lmms_eval.api.model import lmms
 from lmms_eval.api.registry import register_model
 from lmms_eval.models.model_utils.gen_metrics import log_metrics
 from lmms_eval.models.model_utils.progress import make_progress
 from lmms_eval.protocol import ChatMessages
+from PIL import Image
+from sglang import Engine
+from transformers import AutoConfig, AutoProcessor
 
 warnings.filterwarnings("ignore")
 

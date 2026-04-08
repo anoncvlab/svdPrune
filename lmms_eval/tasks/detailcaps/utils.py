@@ -5,12 +5,11 @@ import logging
 import os
 
 from capture_metric.capture import CAPTURE
+from lmms_eval.tasks._task_utils.file_utils import generate_submission_file
 from PIL import Image
 from pycocoevalcap.eval import Bleu, Cider, COCOEvalCap, Meteor, Rouge
 from pycocoevalcap.tokenizer.ptbtokenizer import PTBTokenizer
 from pycocotools.coco import COCO
-
-from lmms_eval.tasks._task_utils.file_utils import generate_submission_file
 
 eval_logger = logging.getLogger("lmms-eval")
 

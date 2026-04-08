@@ -4,7 +4,6 @@ from collections import defaultdict
 from pathlib import Path
 
 import yaml
-
 from lmms_eval.tasks._task_utils.mmmu_mcq_utils import (
     get_multi_choice_info as shared_get_multi_choice_info,
 )

@@ -4,11 +4,10 @@ from pathlib import Path
 
 import pandas as pd
 import yaml
-from loguru import logger as eval_logger
-from PIL import Image
-
 from lmms_eval.tasks._task_utils.file_utils import generate_submission_file
 from lmms_eval.tasks.mmrefine.mmrefine_evals import MMRefineEvaluator
+from loguru import logger as eval_logger
+from PIL import Image
 
 with open(Path(__file__).parent / "mmrefine.yaml", "r") as f:
     raw_data = f.readlines()

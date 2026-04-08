@@ -21,11 +21,10 @@ import Levenshtein
 import numpy as np
 from apted import APTED, Config
 from apted.helpers import Tree
+from lmms_eval.tasks.ocrbench_v2.parallel import parallel_process
 from lxml import etree, html
 from tqdm import tqdm
 from zss import Node, simple_distance
-
-from lmms_eval.tasks.ocrbench_v2.parallel import parallel_process
 
 
 class TableTree(Tree):

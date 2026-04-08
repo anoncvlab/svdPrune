@@ -6,14 +6,13 @@ import time
 from typing import List, Tuple
 
 from accelerate import Accelerator, DistributedType
-from loguru import logger as eval_logger
-from PIL import Image
-from tqdm import tqdm
-
 from lmms_eval.api.instance import GenerationResult, Instance, TokenCounts
 from lmms_eval.api.model import lmms
 from lmms_eval.api.registry import register_model
 from lmms_eval.models.model_utils.usage_metrics import is_budget_exceeded, log_usage
+from loguru import logger as eval_logger
+from PIL import Image
+from tqdm import tqdm
 
 try:
     import google.generativeai as genai

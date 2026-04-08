@@ -14,13 +14,12 @@ from accelerate import (
     load_checkpoint_and_dispatch,
 )
 from huggingface_hub import snapshot_download
-from loguru import logger as eval_logger
-from PIL import Image
-from tqdm import tqdm
-
 from lmms_eval.api.instance import Instance
 from lmms_eval.api.model import lmms
 from lmms_eval.api.registry import register_model
+from loguru import logger as eval_logger
+from PIL import Image
+from tqdm import tqdm
 
 # Try to import Bagel dependencies
 try:

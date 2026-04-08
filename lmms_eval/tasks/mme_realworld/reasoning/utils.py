@@ -2,12 +2,11 @@ import base64
 import io
 import re
 
-from PIL import Image
-
 from lmms_eval.tasks._task_utils.reasoning_utils import (
     make_reasoning_doc_to_messages,
     make_reasoning_process_results,
 )
+from PIL import Image
 
 TASKS = [
     "Reasoning",

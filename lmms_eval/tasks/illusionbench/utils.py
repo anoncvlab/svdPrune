@@ -2,9 +2,8 @@ import re
 from collections import defaultdict
 from typing import Any
 
-from loguru import logger as eval_logger
-
 from lmms_eval.tasks._task_utils.default_template_yaml import load_default_template_yaml
+from loguru import logger as eval_logger
 
 config = load_default_template_yaml(__file__)
 

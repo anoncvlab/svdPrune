@@ -4,6 +4,7 @@ import os
 import sys
 from pathlib import Path
 
+import lmms_eval.tasks._task_utils.file_utils as file_utils
 import numpy as np
 import torch
 import yaml
@@ -16,8 +17,6 @@ from loguru import logger as eval_logger
 from pycocoevalcap.eval import Bleu, Rouge
 from pycocoevalcap.tokenizer.ptbtokenizer import PTBTokenizer
 from tqdm import tqdm
-
-import lmms_eval.tasks._task_utils.file_utils as file_utils
 
 # import nltk
 # nltk.download('punkt')

@@ -6,13 +6,12 @@ import random
 import re
 import time
 
-import openai
-from loguru import logger as eval_logger
-from PIL import Image
-
 import lmms_eval.tasks._task_utils.file_utils as file_utils
+import openai
 from lmms_eval.filters import Filter
 from lmms_eval.tasks._task_utils.default_template_yaml import load_default_template_yaml
+from loguru import logger as eval_logger
+from PIL import Image
 
 config = load_default_template_yaml(__file__)
 

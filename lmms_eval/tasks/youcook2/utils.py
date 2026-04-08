@@ -5,10 +5,9 @@ from pathlib import Path
 
 import numpy as np
 import yaml
+from lmms_eval.tasks._task_utils.video_loader import get_cache_dir
 from pycocoevalcap.eval import Bleu, Cider, Meteor, Rouge
 from pycocoevalcap.tokenizer.ptbtokenizer import PTBTokenizer
-
-from lmms_eval.tasks._task_utils.video_loader import get_cache_dir
 
 COCO_METRICS = ["Bleu_4", "Bleu_3", "Bleu_2", "Bleu_1", "METEOR", "ROUGE_L", "CIDEr"]  # , "SPICE"]
 

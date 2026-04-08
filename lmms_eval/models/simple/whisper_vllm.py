@@ -1,11 +1,10 @@
 from typing import List, Optional, Tuple, Union
 
-from tqdm import tqdm
-from vllm import LLM, SamplingParams
-
 from lmms_eval.api.instance import Instance
 from lmms_eval.api.model import lmms
 from lmms_eval.api.registry import register_model
+from tqdm import tqdm
+from vllm import LLM, SamplingParams
 
 
 @register_model("whisper_vllm")

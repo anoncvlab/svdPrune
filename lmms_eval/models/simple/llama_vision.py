@@ -7,13 +7,12 @@ import torch
 from accelerate import Accelerator, DistributedType
 from accelerate.state import AcceleratorState
 from decord import VideoReader, cpu
-from torchvision.transforms.functional import to_pil_image
-from tqdm import tqdm
-from transformers import AutoProcessor, MllamaForConditionalGeneration
-
 from lmms_eval.api.instance import Instance
 from lmms_eval.api.model import lmms
 from lmms_eval.api.registry import register_model
+from torchvision.transforms.functional import to_pil_image
+from tqdm import tqdm
+from transformers import AutoProcessor, MllamaForConditionalGeneration
 
 warnings.filterwarnings("ignore")
 

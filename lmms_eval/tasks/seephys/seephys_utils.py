@@ -2,10 +2,9 @@
 from typing import Any, Dict, List
 
 import numpy as np
+from lmms_eval.tasks.seephys.seephys_evals import SeephysEvaluator, load_seephys_config
 from loguru import logger as eval_logger
 from PIL import Image
-
-from lmms_eval.tasks.seephys.seephys_evals import SeephysEvaluator, load_seephys_config
 
 config = load_seephys_config()
 seephys_evaluator = SeephysEvaluator()

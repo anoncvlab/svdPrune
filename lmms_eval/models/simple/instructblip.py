@@ -4,14 +4,13 @@ from typing import List, Optional, Tuple, Union
 import torch
 from accelerate import Accelerator, DistributedType
 from accelerate.state import AcceleratorState
-from tqdm import tqdm
-from transformers import InstructBlipForConditionalGeneration, InstructBlipProcessor
-
 from lmms_eval import utils
 from lmms_eval.api.instance import Instance
 from lmms_eval.api.model import lmms
 from lmms_eval.api.registry import register_model
 from lmms_eval.tasks.mmmu.utils_group_img import process_images
+from tqdm import tqdm
+from transformers import InstructBlipForConditionalGeneration, InstructBlipProcessor
 
 warnings.filterwarnings("ignore")
 

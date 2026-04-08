@@ -8,6 +8,11 @@ import torch
 from accelerate import Accelerator, DistributedType
 from accelerate.state import AcceleratorState
 from huggingface_hub import snapshot_download
+from lmms_eval import utils
+from lmms_eval.api.instance import Instance
+from lmms_eval.api.model import lmms
+from lmms_eval.api.registry import register_model
+from lmms_eval.models.model_utils.load_video import read_video
 from PIL import Image
 from tqdm import tqdm
 from transformers import (
@@ -16,12 +21,6 @@ from transformers import (
     AutoTokenizer,
     CLIPImageProcessor,
 )
-
-from lmms_eval import utils
-from lmms_eval.api.instance import Instance
-from lmms_eval.api.model import lmms
-from lmms_eval.api.registry import register_model
-from lmms_eval.models.model_utils.load_video import read_video
 
 try:
     from lmms_eval.models.aurora_xtuner.model.aurora import (

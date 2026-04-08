@@ -26,11 +26,10 @@ try:
     from cambrian.model.builder import load_pretrained_model
 except ImportError:
     eval_logger.error("Cambrian is not installed. pip install git+https://github.com/cambrian-mllm/cambrian-s.git")
-from tqdm import tqdm
-
 from lmms_eval.api.instance import Instance
 from lmms_eval.api.model import lmms
 from lmms_eval.api.registry import register_model
+from tqdm import tqdm
 
 
 def is_video_file(file_path: str) -> bool:

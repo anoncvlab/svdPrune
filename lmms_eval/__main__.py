@@ -27,8 +27,6 @@ from typing import Union
 
 from accelerate import Accelerator
 from accelerate.utils import InitProcessGroupKwargs
-from loguru import logger as eval_logger
-
 from lmms_eval import evaluator, utils
 from lmms_eval.api.metrics import power_analysis
 from lmms_eval.api.registry import ALL_TASKS
@@ -41,12 +39,13 @@ from lmms_eval.utils import (
     make_table,
     simple_parse_args_string,
 )
+from loguru import logger as eval_logger
 
 
 def save_evaluation_summary_txt(results, args, output_path):
     """
     Save evaluation results summary to a txt file.
-    
+
     Args:
         results: Dictionary containing evaluation results
         args: Parsed command line arguments
@@ -54,24 +53,24 @@ def save_evaluation_summary_txt(results, args, output_path):
     """
     import os
     from datetime import datetime
-    
+
     # Create output directory if it doesn't exist
     if output_path:
         os.makedirs(output_path, exist_ok=True)
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        svd_token_str = args.svd_token if hasattr(args, 'svd_token') else "no"
-        llm_layer_str = args.llm_layer if hasattr(args, 'llm_layer') else "no"
-        svd_llm_token_str = args.svd_llm_token if hasattr(args, 'svd_llm_token') else "no"
+        svd_token_str = args.svd_token if hasattr(args, "svd_token") else "no"
+        llm_layer_str = args.llm_layer if hasattr(args, "llm_layer") else "no"
+        svd_llm_token_str = args.svd_llm_token if hasattr(args, "svd_llm_token") else "no"
         txt_filename = f"eval_summary_{args.tasks}_{svd_token_str}_llm{llm_layer_str}_llmtok{svd_llm_token_str}_{timestamp}.txt"
         txt_path = os.path.join(output_path, txt_filename)
     else:
         return
-    
-    with open(txt_path, 'w') as f:
+
+    with open(txt_path, "w") as f:
         f.write("=" * 70 + "\n")
         f.write("LMMS-EVAL EVALUATION SUMMARY\n")
         f.write("=" * 70 + "\n\n")
-        
+
         # Parameters section
         f.write("PARAMETERS:\n")
         f.write("-" * 40 + "\n")
@@ -87,11 +86,11 @@ def save_evaluation_summary_txt(results, args, output_path):
         f.write(f"Date: {results.get('date', 'N/A')}\n")
         f.write(f"LMMs-Eval Version: {results.get('lmms_eval_version', 'N/A')}\n")
         f.write("\n")
-        
+
         # Model Metrics section (latency, GPU peak, FPS, wall time)
         f.write("PERFORMANCE METRICS:\n")
         f.write("-" * 40 + "\n")
-        model_metrics = results.get('model_metrics', {})
+        model_metrics = results.get("model_metrics", {})
         f.write(f"Average Latency: {model_metrics.get('avg_latency_seconds', 0):.4f} seconds\n")
         f.write(f"GPU Peak Memory: {model_metrics.get('gpu_peak_memory_mb', 0):.2f} MB\n")
         f.write(f"FPS: {model_metrics.get('fps', 0):.4f}\n")
@@ -99,12 +98,12 @@ def save_evaluation_summary_txt(results, args, output_path):
         f.write(f"Total Samples: {model_metrics.get('total_samples', 0)}\n")
         f.write(f"SVD Token Setting: {model_metrics.get('svd_token', 'disabled')}\n")
         f.write("\n")
-        
+
         # Evaluation Results section
         f.write("EVALUATION RESULTS:\n")
         f.write("-" * 40 + "\n")
-        if 'results' in results:
-            for task_name, task_results in results['results'].items():
+        if "results" in results:
+            for task_name, task_results in results["results"].items():
                 f.write(f"\nTask: {task_name}\n")
                 for metric_name, metric_value in task_results.items():
                     if isinstance(metric_value, float):
@@ -112,31 +111,31 @@ def save_evaluation_summary_txt(results, args, output_path):
                     else:
                         f.write(f"  {metric_name}: {metric_value}\n")
         f.write("\n")
-        
+
         # Throughput section
         f.write("THROUGHPUT:\n")
         f.write("-" * 40 + "\n")
-        throughput = results.get('throughput', {})
+        throughput = results.get("throughput", {})
         f.write(f"Total Gen Tokens: {throughput.get('total_gen_tokens', 0)}\n")
         f.write(f"Total Elapsed Time: {throughput.get('total_elapsed_time', 0):.2f} seconds\n")
         f.write(f"Avg Speed: {throughput.get('avg_speed', 0):.2f} tokens/s\n")
-        if 'avg_latency' in throughput:
+        if "avg_latency" in throughput:
             f.write(f"Avg Latency (throughput): {throughput.get('avg_latency', 0):.4f} seconds\n")
         f.write("\n")
-        
+
         # Configuration section
         f.write("CONFIGURATION:\n")
         f.write("-" * 40 + "\n")
-        config = results.get('config', {})
+        config = results.get("config", {})
         for key, value in config.items():
-            if key != 'resolved_cli_args':
+            if key != "resolved_cli_args":
                 f.write(f"{key}: {value}\n")
         f.write("\n")
-        
+
         f.write("=" * 70 + "\n")
         f.write("END OF SUMMARY\n")
         f.write("=" * 70 + "\n")
-    
+
     eval_logger.info(f"Evaluation summary saved to: {txt_path}")
     return txt_path
 
@@ -799,24 +798,24 @@ def cli_evaluate_single(args: Union[argparse.Namespace, None] = None) -> None:
 
     # Append svd_token to model_args if specified and set environment variable
     model_args = args.model_args if args.model_args else ""
-    if hasattr(args, 'svd_token') and args.svd_token and args.svd_token.lower() != "no":
+    if hasattr(args, "svd_token") and args.svd_token and args.svd_token.lower() != "no":
         model_args = f"{model_args},svd_token={args.svd_token}" if model_args else f"svd_token={args.svd_token}"
         # Set environment variable for LLaVA model's llava_arch.py to read
-        os.environ['SVD_TOKEN'] = str(args.svd_token)
+        os.environ["SVD_TOKEN"] = str(args.svd_token)
         eval_logger.info(f"SVD token pruning enabled with {args.svd_token} tokens")
     else:
-        os.environ['SVD_TOKEN'] = 'no'
+        os.environ["SVD_TOKEN"] = "no"
         eval_logger.info("SVD token pruning disabled")
 
     # Set LLM layer SVD pruning environment variables
-    svd_llm_token_val = getattr(args, 'svd_llm_token', 'no') or 'no'
-    if hasattr(args, 'llm_layer') and args.llm_layer and args.llm_layer.lower() != "no" and svd_llm_token_val.lower() != 'no':
-        os.environ['SVD_LLM_LAYER'] = str(args.llm_layer)
-        os.environ['SVD_LLM_TOKEN'] = str(svd_llm_token_val)
+    svd_llm_token_val = getattr(args, "svd_llm_token", "no") or "no"
+    if hasattr(args, "llm_layer") and args.llm_layer and args.llm_layer.lower() != "no" and svd_llm_token_val.lower() != "no":
+        os.environ["SVD_LLM_LAYER"] = str(args.llm_layer)
+        os.environ["SVD_LLM_TOKEN"] = str(svd_llm_token_val)
         eval_logger.info(f"LLM layer SVD pruning enabled: layer={args.llm_layer}, target_tokens={svd_llm_token_val}")
     else:
-        os.environ.pop('SVD_LLM_LAYER', None)
-        os.environ.pop('SVD_LLM_TOKEN', None)
+        os.environ.pop("SVD_LLM_LAYER", None)
+        os.environ.pop("SVD_LLM_TOKEN", None)
         eval_logger.info("LLM layer SVD pruning disabled")
 
     results = evaluator.simple_evaluate(
@@ -894,7 +893,7 @@ def cli_evaluate_single(args: Union[argparse.Namespace, None] = None) -> None:
 
         if evaluation_tracker.push_results_to_hub or evaluation_tracker.push_samples_to_hub:
             evaluation_tracker.recreate_metadata_card()
-        
+
         # Save evaluation summary to txt file
         save_evaluation_summary_txt(results, args, args.output_path)
 

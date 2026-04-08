@@ -8,10 +8,9 @@ from typing import Any, Dict, List, Literal, Tuple, Union
 import numpy as np
 import pandas as pd
 import tenacity
+from lmms_eval import utils
 from loguru import logger
 from packaging.version import Version
-
-from lmms_eval import utils
 
 try:
     import wandb

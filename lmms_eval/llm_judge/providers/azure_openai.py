@@ -3,9 +3,8 @@ import time
 from typing import Dict, Optional
 
 import requests
-from loguru import logger as eval_logger
-
 from lmms_eval.models.model_utils.usage_metrics import log_usage
+from loguru import logger as eval_logger
 
 from ..protocol import Request, Response, ServerConfig
 from .openai import OpenAIProvider  # Import OpenAIJudge for shared methods

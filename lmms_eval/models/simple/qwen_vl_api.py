@@ -3,11 +3,10 @@ import tempfile
 import time
 from typing import List, Tuple
 
-from tqdm import tqdm
-
 from lmms_eval.api.instance import Instance
 from lmms_eval.api.model import lmms
 from lmms_eval.api.registry import register_model
+from tqdm import tqdm
 
 NUM_SECONDS_TO_SLEEP = 5
 from loguru import logger as eval_logger

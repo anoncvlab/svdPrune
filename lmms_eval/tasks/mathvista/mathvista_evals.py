@@ -5,9 +5,8 @@ from pathlib import Path
 
 import yaml
 from Levenshtein import distance
-from loguru import logger as eval_logger
-
 from lmms_eval.llm_judge import Request, ServerConfig, get_server
+from loguru import logger as eval_logger
 
 # pids: 799, 681, 615
 shot_examples = [

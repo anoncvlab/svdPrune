@@ -12,8 +12,6 @@ from pathlib import Path
 
 import uvicorn
 from fastapi import FastAPI, HTTPException, Request
-from loguru import logger
-
 from lmms_eval.entrypoints.job_scheduler import JobScheduler
 from lmms_eval.entrypoints.protocol import (
     EvaluateRequest,
@@ -26,6 +24,7 @@ from lmms_eval.entrypoints.protocol import (
     QueueStatusResponse,
 )
 from lmms_eval.entrypoints.server_args import ServerArgs
+from loguru import logger
 
 # =============================================================================
 # Security Warning

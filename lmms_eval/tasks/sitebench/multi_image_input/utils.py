@@ -2,9 +2,6 @@ import os
 
 import numpy as np
 from decord import VideoReader, cpu
-from loguru import logger as eval_logger
-from PIL import Image
-
 from lmms_eval.tasks.sitebench.utils import (
     UpperLetters,
     base_cache_dir,
@@ -13,6 +10,8 @@ from lmms_eval.tasks.sitebench.utils import (
     spatial_doc_to_text_video,
     spatial_process_results,
 )
+from loguru import logger as eval_logger
+from PIL import Image
 
 
 def spatial_doc_to_visual_video_as_images(doc, lmms_eval_specific_kwargs=None):

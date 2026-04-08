@@ -8,11 +8,11 @@ import math
 from collections import defaultdict
 
 import numpy as np
-from loguru import logger as eval_logger
-from PIL import Image
 
 # Try to import VIEScore
 from lmms_eval.tasks.gedit_bench.viescore import VIEScore
+from loguru import logger as eval_logger
+from PIL import Image
 
 # Task groups for GEdit-Bench
 GEDIT_BENCH_GROUPS = [

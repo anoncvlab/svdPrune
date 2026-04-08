@@ -7,14 +7,13 @@ import torch
 from accelerate import Accelerator, DistributedType, InitProcessGroupKwargs
 from accelerate.state import AcceleratorState
 from decord import VideoReader, cpu
-from PIL import Image
-from tqdm import tqdm
-from transformers import AutoConfig
-
 from lmms_eval.api.instance import Instance
 from lmms_eval.api.model import lmms
 from lmms_eval.api.registry import register_model
 from lmms_eval.models.model_utils.load_video import read_video
+from PIL import Image
+from tqdm import tqdm
+from transformers import AutoConfig
 
 eval_logger = logging.getLogger("lmms-eval")
 

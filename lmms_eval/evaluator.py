@@ -568,16 +568,18 @@ def simple_evaluate(
         efficiency_summary = build_efficiency_summary(results)
         if efficiency_summary:
             results["efficiency"] = efficiency_summary
-        
+
         # Add model-specific metrics (latency, GPU peak, FPS, wall time)
-        if hasattr(lm, 'get_metrics'):
+        if hasattr(lm, "get_metrics"):
             model_metrics = lm.get_metrics()
             results["model_metrics"] = model_metrics
-            eval_logger.info(f"Model Metrics - Avg Latency: {model_metrics.get('avg_latency_seconds', 0):.3f}s, "
-                           f"GPU Peak: {model_metrics.get('gpu_peak_memory_mb', 0):.1f}MB, "
-                           f"FPS: {model_metrics.get('fps', 0):.2f}, "
-                           f"Wall Time: {model_metrics.get('total_wall_time_seconds', 0):.1f}s")
-        
+            eval_logger.info(
+                f"Model Metrics - Avg Latency: {model_metrics.get('avg_latency_seconds', 0):.3f}s, "
+                f"GPU Peak: {model_metrics.get('gpu_peak_memory_mb', 0):.1f}MB, "
+                f"FPS: {model_metrics.get('fps', 0):.2f}, "
+                f"Wall Time: {model_metrics.get('total_wall_time_seconds', 0):.1f}s"
+            )
+
         # add_env_info(results)  # additional environment info to results
         # add_tokenizer_info(results, lm)  # additional info about tokenizer
 

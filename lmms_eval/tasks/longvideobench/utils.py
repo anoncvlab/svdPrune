@@ -8,11 +8,10 @@ from pathlib import Path
 import torch
 import yaml
 from decord import cpu
-from loguru import logger as eval_logger
-from PIL import Image
-
 from lmms_eval import utils as lmms_utils
 from lmms_eval.tasks._task_utils.file_utils import generate_submission_file
+from loguru import logger as eval_logger
+from PIL import Image
 
 
 def timestamp_to_seconds(timestamp):

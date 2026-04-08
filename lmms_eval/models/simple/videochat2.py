@@ -11,6 +11,9 @@ from easydict import EasyDict
 
 decord.bridge.set_bridge("torch")
 import torch.nn.functional as F
+from lmms_eval.api.instance import Instance
+from lmms_eval.api.model import lmms
+from lmms_eval.api.registry import register_model
 from PIL import Image
 from tqdm import tqdm
 from transformers import (
@@ -18,10 +21,6 @@ from transformers import (
     StoppingCriteria,
     StoppingCriteriaList,
 )
-
-from lmms_eval.api.instance import Instance
-from lmms_eval.api.model import lmms
-from lmms_eval.api.registry import register_model
 
 eval_logger = logging.getLogger("eval_logger")
 

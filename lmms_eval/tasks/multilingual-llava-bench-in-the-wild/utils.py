@@ -4,9 +4,8 @@ import time
 from copy import deepcopy
 
 import numpy as np
-from loguru import logger as eval_logger
-
 from lmms_eval.llm_judge import Request, ServerConfig, get_server
+from loguru import logger as eval_logger
 
 NUM_SECONDS_TO_SLEEP = 5
 

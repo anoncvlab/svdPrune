@@ -3,9 +3,6 @@ from __future__ import annotations
 import asyncio
 from typing import Optional
 
-from loguru import logger
-from mcp.server.fastmcp import FastMCP
-
 from lmms_eval.mcp.schemas import (
     EvalRunResult,
     EvalRunStatus,
@@ -15,6 +12,8 @@ from lmms_eval.mcp.schemas import (
     TaskInfo,
     TaskListResponse,
 )
+from loguru import logger
+from mcp.server.fastmcp import FastMCP
 
 _scheduler = None
 

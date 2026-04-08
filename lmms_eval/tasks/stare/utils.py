@@ -6,11 +6,10 @@ from pathlib import Path
 
 import yaml
 from latex2sympy2 import latex2sympy
-from sympy import simplify
-from word2number import w2n
-
 from lmms_eval.llm_judge import get_server
 from lmms_eval.llm_judge.protocol import ServerConfig
+from sympy import simplify
+from word2number import w2n
 
 eval_logger = logging.getLogger("lmms-eval")
 

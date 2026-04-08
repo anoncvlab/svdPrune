@@ -4,8 +4,6 @@ from pathlib import Path
 
 import pandas as pd
 import yaml
-from loguru import logger as eval_logger
-
 from lmms_eval.tasks._task_utils.file_utils import generate_submission_file
 from lmms_eval.tasks._task_utils.reasoning_utils import (
     extract_anwser_tag,
@@ -13,6 +11,7 @@ from lmms_eval.tasks._task_utils.reasoning_utils import (
     make_reasoning_process_results,
 )
 from lmms_eval.tasks.mmbench.mmbench_evals import MMBench_Evaluator
+from loguru import logger as eval_logger
 
 GPT_EVAL_MODEL_NAME = os.getenv("MODEL_VERSION", "gpt-4o-2024-11-20")
 API_TYPE = os.getenv("API_TYPE", "openai")

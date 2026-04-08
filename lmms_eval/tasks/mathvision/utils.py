@@ -1,8 +1,7 @@
 import os
 
-from loguru import logger as eval_logger
-
 from lmms_eval.llm_judge import ServerConfig, get_server
+from loguru import logger as eval_logger
 
 try:
     from lmms_eval.tasks.mathvision.eval_utils import (

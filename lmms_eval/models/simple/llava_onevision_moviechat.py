@@ -14,16 +14,15 @@ import torch
 from accelerate import Accelerator, DistributedType, InitProcessGroupKwargs
 from accelerate.state import AcceleratorState
 from decord import VideoReader, cpu
+from lmms_eval import utils
+from lmms_eval.api.instance import Instance
+from lmms_eval.api.model import lmms
+from lmms_eval.api.registry import register_model
 from moviepy.video.io.VideoFileClip import VideoFileClip
 from packaging import version
 from PIL import Image
 from tqdm import tqdm
 from transformers import AutoConfig
-
-from lmms_eval import utils
-from lmms_eval.api.instance import Instance
-from lmms_eval.api.model import lmms
-from lmms_eval.api.registry import register_model
 
 # Suppress warnings
 warnings.filterwarnings("ignore")

@@ -7,10 +7,9 @@ from typing import Any, Dict, List
 import datasets
 import numpy as np
 import requests
-from PIL import Image
-
 from lmms_eval.tasks._task_utils.default_template_yaml import load_default_template_yaml
 from lmms_eval.utils import eval_logger
+from PIL import Image
 
 POINTARENA_REPO = "PointArena/pointarena-data"
 POINTARENA_ROWS_API = "https://datasets-server.huggingface.co/rows"

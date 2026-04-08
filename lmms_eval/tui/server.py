@@ -25,12 +25,11 @@ from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
-
 from lmms_eval import utils as lmms_utils
 from lmms_eval.tasks import TaskManager
 from lmms_eval.tasks._task_utils.media_resolver import resolve_media_reference
 from lmms_eval.tui.discovery import get_discovery_cache
+from pydantic import BaseModel
 
 app = FastAPI(title="LMMs-Eval Web UI", version="0.1.0")
 

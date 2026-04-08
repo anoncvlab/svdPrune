@@ -19,15 +19,14 @@ from typing import Dict, List, Optional, Tuple, Union
 # Register NanoVLM with transformers Auto classes
 import lmms_engine.models.nanovlm  # noqa: F401
 import torch
-from loguru import logger as eval_logger
-from PIL import Image
-from tqdm import tqdm
-from transformers import AutoImageProcessor, AutoModelForImageTextToText, AutoTokenizer
-
 from lmms_eval.api.instance import Instance
 from lmms_eval.api.model import lmms
 from lmms_eval.api.registry import register_model
 from lmms_eval.protocol import ChatMessages
+from loguru import logger as eval_logger
+from PIL import Image
+from tqdm import tqdm
+from transformers import AutoImageProcessor, AutoModelForImageTextToText, AutoTokenizer
 
 
 @dataclass

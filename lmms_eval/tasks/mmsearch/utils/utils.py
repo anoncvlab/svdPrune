@@ -12,13 +12,12 @@ import requests
 from accelerate import Accelerator
 from duckduckgo_search import DDGS
 from langchain_community.document_loaders import UnstructuredHTMLLoader
+from lmms_eval.tasks.mmsearch.constants import *
+from lmms_eval.tasks.mmsearch.utils.web_content_utils import *
 from loguru import logger as eval_logger
 from playwright.async_api import TimeoutError as PlaywrightTimeoutError
 from playwright.async_api import async_playwright
 from requests.exceptions import RequestException
-
-from lmms_eval.tasks.mmsearch.constants import *
-from lmms_eval.tasks.mmsearch.utils.web_content_utils import *
 
 accelerator = Accelerator()
 WORLD_SIZE = accelerator.num_processes

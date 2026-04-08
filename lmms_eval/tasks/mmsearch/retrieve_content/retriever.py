@@ -1,7 +1,6 @@
 from dataclasses import dataclass
 
 from FlagEmbedding import BGEM3FlagModel
-
 from lmms_eval.tasks.mmsearch.retrieve_content.tokenization.tokenizers import (
     LexicalAnalyzer,
 )

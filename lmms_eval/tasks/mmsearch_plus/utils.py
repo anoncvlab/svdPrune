@@ -3,9 +3,8 @@
 import re
 from typing import Any, Dict, List
 
-from loguru import logger as eval_logger
-
 from lmms_eval.tasks.mmsearch_plus.decrypt_utils import decrypt_sample
+from loguru import logger as eval_logger
 
 # Canary string for decryption (full dataset name)
 CANARY = "MMSearch-Plus"

@@ -10,15 +10,14 @@ from apps.plm.generate import (
 from core.args import dataclass_from_dict
 from core.transforms.image_transform import get_image_transform
 from core.transforms.video_transform import get_video_transform
-from loguru import logger as eval_logger
-from omegaconf import OmegaConf
-from PIL import Image
-from tqdm import tqdm
-
 from lmms_eval import utils
 from lmms_eval.api.instance import Instance
 from lmms_eval.api.model import lmms
 from lmms_eval.api.registry import register_model
+from loguru import logger as eval_logger
+from omegaconf import OmegaConf
+from PIL import Image
+from tqdm import tqdm
 
 
 @register_model("plm")

@@ -4,9 +4,8 @@ from pathlib import Path
 
 import numpy as np
 import yaml
-from PIL import Image
-
 from lmms_eval.tasks.phyx.phyx_evals import PhyXEvaluator
+from PIL import Image
 
 
 def load_phyx_config():

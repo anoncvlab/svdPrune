@@ -5,9 +5,8 @@ from functools import lru_cache
 from typing import Any
 
 from huggingface_hub import hf_hub_download
-from loguru import logger as eval_logger
-
 from lmms_eval.api.metrics import levenshtein_distance
+from loguru import logger as eval_logger
 
 try:
     from pdf2image import convert_from_path

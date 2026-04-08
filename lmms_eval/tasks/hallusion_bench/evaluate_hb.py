@@ -1,7 +1,5 @@
 import os
 
-from tqdm import tqdm
-
 from lmms_eval.tasks.hallusion_bench.utils import (
     assign_correctness,
     evaluate_by_chatgpt,
@@ -9,6 +7,7 @@ from lmms_eval.tasks.hallusion_bench.utils import (
     get_eval_fig,
     get_eval_pair_all,
 )
+from tqdm import tqdm
 
 cur_dir = os.path.dirname(os.path.abspath(__file__))
 output_entry = "model_prediction"

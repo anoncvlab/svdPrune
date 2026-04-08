@@ -2,11 +2,10 @@ import os
 from typing import Any, Dict, List, Literal, Optional, Tuple, Union
 
 import numpy as np
-from PIL import Image
-from pydantic import BaseModel
-
 from lmms_eval.imports import optional_import
 from lmms_eval.models.model_utils.media_encoder import encode_image_to_base64
+from PIL import Image
+from pydantic import BaseModel
 
 # Optional video processing dependencies
 VideoReader, _has_decord = optional_import("decord", "VideoReader")

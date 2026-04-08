@@ -1,7 +1,6 @@
 from pathlib import Path
 
 import yaml
-
 from lmms_eval.tasks._task_utils.reasoning_utils import compute_score
 from lmms_eval.tasks.mathverse.mathverse_evals import MathVerseEvaluator
 

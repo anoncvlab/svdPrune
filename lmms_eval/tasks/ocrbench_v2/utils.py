@@ -1,8 +1,6 @@
 import ast
 import re
 
-from loguru import logger
-
 from lmms_eval.tasks._task_utils.file_utils import generate_submission_file
 from lmms_eval.tasks.ocrbench_v2.IoUscore_metric import (
     calculate_iou,
@@ -33,6 +31,7 @@ from lmms_eval.tasks.ocrbench_v2.vqa_metric import (
     vqa_evaluation,
     vqa_evaluation_case_sensitive,
 )
+from loguru import logger
 
 
 def _make_score_buckets():

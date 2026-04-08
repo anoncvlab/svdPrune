@@ -1,5 +1,4 @@
 import pandas as pd
-
 from lmms_eval.tasks._task_utils.reasoning_utils import compute_score
 from lmms_eval.tasks.wemath.wemath_utils import (
     calculate_metrics,

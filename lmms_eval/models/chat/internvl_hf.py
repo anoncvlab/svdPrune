@@ -7,19 +7,18 @@ import torch
 from accelerate import Accelerator, DistributedType
 from accelerate.state import AcceleratorState
 from accelerate.utils import InitProcessGroupKwargs
-from loguru import logger as eval_logger
-from tqdm import tqdm
-from transformers import (
-    AutoProcessor,
-    InternVLForConditionalGeneration,
-)
-
 from lmms_eval import utils
 from lmms_eval.api.instance import GenerationResult, Instance, TokenCounts
 from lmms_eval.api.model import lmms
 from lmms_eval.api.registry import register_model
 from lmms_eval.models.model_utils.gen_metrics import log_metrics
 from lmms_eval.protocol import ChatMessages
+from loguru import logger as eval_logger
+from tqdm import tqdm
+from transformers import (
+    AutoProcessor,
+    InternVLForConditionalGeneration,
+)
 
 warnings.filterwarnings("ignore")
 

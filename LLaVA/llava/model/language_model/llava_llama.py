@@ -13,19 +13,22 @@
 #    limitations under the License.
 
 
+import os
 from typing import List, Optional, Tuple, Union
 
-import os
 import torch
 import torch.nn as nn
-
-from transformers import AutoConfig, AutoModelForCausalLM, \
-                         LlamaConfig, LlamaModel, LlamaForCausalLM
-
-from transformers.modeling_outputs import CausalLMOutputWithPast
+from transformers import (
+    AutoConfig,
+    AutoModelForCausalLM,
+    LlamaConfig,
+    LlamaForCausalLM,
+    LlamaModel,
+)
 from transformers.generation.utils import GenerateOutput
+from transformers.modeling_outputs import CausalLMOutputWithPast
 
-from ..llava_arch import LlavaMetaModel, LlavaMetaForCausalLM
+from ..llava_arch import LlavaMetaForCausalLM, LlavaMetaModel
 
 
 class LlavaConfig(LlamaConfig):
@@ -68,10 +71,12 @@ class LlavaLlamaForCausalLM(LlamaForCausalLM, LlavaMetaForCausalLM):
         """Run layers 0..N-1 on full sequence, prune vision tokens from the
         actual hidden states, then continue layers N..end on the pruned
         representations.  Returns CausalLMOutputWithPast."""
-        from ..svd_module import prune_vision_tokens
-        from transformers.masking_utils import create_causal_mask
         from transformers.cache_utils import DynamicCache
+        from transformers.masking_utils import create_causal_mask
+
         from llava.constants import IGNORE_INDEX
+
+        from ..svd_module import prune_vision_tokens
 
         model = self.model
         batch_size, seq_len, hidden_dim = inputs_embeds.shape
@@ -113,8 +118,11 @@ class LlavaLlamaForCausalLM(LlamaForCausalLM, LlavaMetaForCausalLM):
             if n_vis > svd_target and n_vis > 0:
                 vis_hidden = hidden[b][vis_mask_b]
                 _, kept_vis_idx = prune_vision_tokens(
-                    vis_hidden, target_tokens=svd_target,
-                    epsilon=0.8, min_tokens=4, return_indices=True,
+                    vis_hidden,
+                    target_tokens=svd_target,
+                    epsilon=0.8,
+                    min_tokens=4,
+                    return_indices=True,
                 )
                 vis_pos = vis_mask_b.nonzero(as_tuple=True)[0]
                 keep = ~vis_mask_b.clone()
@@ -133,14 +141,8 @@ class LlavaLlamaForCausalLM(LlamaForCausalLM, LlavaMetaForCausalLM):
 
         # re-pad to uniform length
         pruned_hidden = inputs_embeds.new_zeros(batch_size, new_max_len, hidden_dim)
-        pruned_attn = (
-            attention_mask.new_zeros(batch_size, new_max_len)
-            if attention_mask is not None else None
-        )
-        pruned_labels = (
-            labels.new_full((batch_size, new_max_len), IGNORE_INDEX)
-            if labels is not None else None
-        )
+        pruned_attn = attention_mask.new_zeros(batch_size, new_max_len) if attention_mask is not None else None
+        pruned_labels = labels.new_full((batch_size, new_max_len), IGNORE_INDEX) if labels is not None else None
 
         for b in range(batch_size):
             cl = new_hidden_list[b].shape[0]
@@ -154,7 +156,7 @@ class LlavaLlamaForCausalLM(LlamaForCausalLM, LlavaMetaForCausalLM):
         if past_kv is not None:
             for li in range(min(svd_llm_layer, len(past_kv.layers))):
                 layer_cache = past_kv.layers[li]
-                ok = layer_cache.keys              # (B, H, S, D)
+                ok = layer_cache.keys  # (B, H, S, D)
                 ov = layer_cache.values
                 H, D = ok.shape[1], ok.shape[3]
                 nk = ok.new_zeros(batch_size, H, new_max_len, D)
@@ -167,10 +169,7 @@ class LlavaLlamaForCausalLM(LlamaForCausalLM, LlavaMetaForCausalLM):
                 layer_cache.keys = nk
                 layer_cache.values = nv
 
-        print(
-            f"[SVD LLM PRUNING] Pruned after layer {svd_llm_layer}: "
-            f"{seq_len} \u2192 {new_max_len} tokens"
-        )
+        print(f"[SVD LLM PRUNING] Pruned after layer {svd_llm_layer}: " f"{seq_len} \u2192 {new_max_len} tokens")
 
         # ── phase 3: layers N .. end on pruned hidden states ───────────
         new_cache_pos = torch.arange(new_max_len, device=pruned_hidden.device)
@@ -181,7 +180,7 @@ class LlavaLlamaForCausalLM(LlamaForCausalLM, LlavaMetaForCausalLM):
             input_embeds=pruned_hidden,
             attention_mask=pruned_attn,
             cache_position=new_cache_pos,
-            past_key_values=None,       # layers N..end have no past yet
+            past_key_values=None,  # layers N..end have no past yet
             position_ids=new_pos_ids,
         )
         new_pos_emb = model.rotary_emb(pruned_hidden, new_pos_ids)
@@ -202,7 +201,8 @@ class LlavaLlamaForCausalLM(LlamaForCausalLM, LlavaMetaForCausalLM):
         loss = None
         if pruned_labels is not None:
             loss = self.loss_function(
-                logits=logits, labels=pruned_labels,
+                logits=logits,
+                labels=pruned_labels,
                 vocab_size=self.config.vocab_size,
             )
 
@@ -227,39 +227,24 @@ class LlavaLlamaForCausalLM(LlamaForCausalLM, LlavaMetaForCausalLM):
         image_sizes: Optional[List[List[int]]] = None,
         return_dict: Optional[bool] = None,
         cache_position: Optional[torch.LongTensor] = None,
-
     ) -> Union[Tuple, CausalLMOutputWithPast]:
 
         if inputs_embeds is None:
-            (
-                input_ids,
-                position_ids,
-                attention_mask,
-                past_key_values,
-                inputs_embeds,
-                labels
-            ) = self.prepare_inputs_labels_for_multimodal(
-                input_ids,
-                position_ids,
-                attention_mask,
-                past_key_values,
-                labels,
-                images,
-                image_sizes
-            )
+            (input_ids, position_ids, attention_mask, past_key_values, inputs_embeds, labels) = self.prepare_inputs_labels_for_multimodal(input_ids, position_ids, attention_mask, past_key_values, labels, images, image_sizes)
 
         # ── SVD vision-token pruning after layer N ──────────────────────
-        svd_llm_layer_str = os.environ.get('SVD_LLM_LAYER', None)
-        vision_token_mask = getattr(self, '_vision_token_mask', None)
-        if (svd_llm_layer_str is not None
-                and inputs_embeds is not None
-                and vision_token_mask is not None
-                and vision_token_mask.any()):
-            svd_target = int(os.environ.get('SVD_LLM_TOKEN', '64'))
-            self._vision_token_mask = None          # avoid re-pruning on next call
+        svd_llm_layer_str = os.environ.get("SVD_LLM_LAYER", None)
+        vision_token_mask = getattr(self, "_vision_token_mask", None)
+        if svd_llm_layer_str is not None and inputs_embeds is not None and vision_token_mask is not None and vision_token_mask.any():
+            svd_target = int(os.environ.get("SVD_LLM_TOKEN", "64"))
+            self._vision_token_mask = None  # avoid re-pruning on next call
             return self._split_forward_with_pruning(
-                inputs_embeds, attention_mask, labels, vision_token_mask,
-                int(svd_llm_layer_str), svd_target,
+                inputs_embeds,
+                attention_mask,
+                labels,
+                vision_token_mask,
+                int(svd_llm_layer_str),
+                svd_target,
                 use_cache=use_cache,
             )
 
@@ -273,7 +258,7 @@ class LlavaLlamaForCausalLM(LlamaForCausalLM, LlavaMetaForCausalLM):
             use_cache=use_cache,
             output_attentions=output_attentions,
             output_hidden_states=output_hidden_states,
-            return_dict=return_dict
+            return_dict=return_dict,
         )
 
     @torch.no_grad()
@@ -290,46 +275,24 @@ class LlavaLlamaForCausalLM(LlamaForCausalLM, LlavaMetaForCausalLM):
             raise NotImplementedError("`inputs_embeds` is not supported")
 
         if images is not None:
-            (
-                inputs,
-                position_ids,
-                attention_mask,
-                _,
-                inputs_embeds,
-                _
-            ) = self.prepare_inputs_labels_for_multimodal(
-                inputs,
-                position_ids,
-                attention_mask,
-                None,
-                None,
-                images,
-                image_sizes=image_sizes
-            )
+            (inputs, position_ids, attention_mask, _, inputs_embeds, _) = self.prepare_inputs_labels_for_multimodal(inputs, position_ids, attention_mask, None, None, images, image_sizes=image_sizes)
         else:
             inputs_embeds = self.get_model().embed_tokens(inputs)
 
         # SVD pruning (if active) happens inside forward() which is called
         # by the generation loop — no pre-pruning needed here.
-        return super().generate(
-            position_ids=position_ids,
-            attention_mask=attention_mask,
-            inputs_embeds=inputs_embeds,
-            **kwargs
-        )
+        return super().generate(position_ids=position_ids, attention_mask=attention_mask, inputs_embeds=inputs_embeds, **kwargs)
 
-    def prepare_inputs_for_generation(self, input_ids, past_key_values=None,
-                                      inputs_embeds=None, **kwargs):
+    def prepare_inputs_for_generation(self, input_ids, past_key_values=None, inputs_embeds=None, **kwargs):
         images = kwargs.pop("images", None)
         image_sizes = kwargs.pop("image_sizes", None)
-        inputs = super().prepare_inputs_for_generation(
-            input_ids, past_key_values=past_key_values, inputs_embeds=inputs_embeds, **kwargs
-        )
+        inputs = super().prepare_inputs_for_generation(input_ids, past_key_values=past_key_values, inputs_embeds=inputs_embeds, **kwargs)
         if images is not None:
-            inputs['images'] = images
+            inputs["images"] = images
         if image_sizes is not None:
-            inputs['image_sizes'] = image_sizes
+            inputs["image_sizes"] = image_sizes
         return inputs
+
 
 AutoConfig.register("llava_llama", LlavaConfig)
 AutoModelForCausalLM.register(LlavaConfig, LlavaLlamaForCausalLM)

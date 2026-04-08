@@ -11,7 +11,6 @@ import json
 from unittest.mock import MagicMock
 
 import pytest
-
 from lmms_eval.api.instance import Instance
 from lmms_eval.evaluator import _run_generate_until_agentic
 

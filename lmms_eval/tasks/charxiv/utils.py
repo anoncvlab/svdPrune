@@ -1,9 +1,6 @@
 import os
 
 from datasets import Dataset
-from openai import OpenAI
-from tqdm import tqdm
-
 from lmms_eval.tasks.charxiv.constant import REASONING_RESP_INST
 from lmms_eval.tasks.charxiv.descriptive_utils import (
     build_descriptive_grading_queries,
@@ -16,6 +13,8 @@ from lmms_eval.tasks.charxiv.reasoning_utils import (
     get_number_instruction,
     get_reasoning_result_gpt,
 )
+from openai import OpenAI
+from tqdm import tqdm
 
 # get environment else return dummy values, in a single line
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "YOUR_OPENAI_API_KEY")

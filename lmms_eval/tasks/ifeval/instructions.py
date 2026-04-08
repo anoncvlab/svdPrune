@@ -23,7 +23,6 @@ import string
 from typing import Dict, Optional, Sequence, Union
 
 import langdetect
-
 from lmms_eval.tasks.ifeval import instructions_util
 
 logger = logging.getLogger(__name__)

@@ -2,10 +2,9 @@ import json
 from pathlib import Path
 
 import yaml
-from loguru import logger as eval_logger
-
 from lmms_eval.tasks._task_utils.file_utils import generate_submission_file
 from lmms_eval.tasks.mathverse.mathverse_evals import MathVerseEvaluator
+from loguru import logger as eval_logger
 
 with open(Path(__file__).parent / "mathverse.yaml", "r") as f:
     raw_data = f.readlines()

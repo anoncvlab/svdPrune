@@ -6,10 +6,9 @@ import time
 
 import numpy as np
 import requests
-from loguru import logger as eval_logger
-
 from lmms_eval.tasks._task_utils.default_template_yaml import load_default_template_yaml
 from lmms_eval.tasks._task_utils.file_utils import generate_submission_file
+from loguru import logger as eval_logger
 
 
 def air_bench_doc_to_audio(doc):

@@ -3,15 +3,14 @@ from typing import List, Optional, Tuple, Union
 import numpy as np
 import torch
 from accelerate import Accelerator, DistributedType
-from loguru import logger as eval_logger
-from PIL import Image
-from tqdm import tqdm
-
 from lmms_eval import utils
 from lmms_eval.api.instance import Instance
 from lmms_eval.api.model import lmms
 from lmms_eval.api.registry import register_model
 from lmms_eval.imports import optional_import
+from loguru import logger as eval_logger
+from PIL import Image
+from tqdm import tqdm
 
 PeftModel, _has_peft = optional_import("peft", "PeftModel")
 Qwen2_5_VLForConditionalGeneration, _ = optional_import("transformers", "Qwen2_5_VLForConditionalGeneration")

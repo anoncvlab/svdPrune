@@ -4,9 +4,6 @@ import os
 import re
 from collections import defaultdict
 
-from loguru import logger as eval_logger
-from PIL import Image, ImageDraw, ImageFont
-
 from lmms_eval.tasks._task_utils.file_utils import generate_submission_file
 from lmms_eval.tasks._task_utils.mmmu_mcq_utils import (
     get_multi_choice_info as shared_get_multi_choice_info,
@@ -14,6 +11,8 @@ from lmms_eval.tasks._task_utils.mmmu_mcq_utils import (
 from lmms_eval.tasks._task_utils.mmmu_mcq_utils import (
     parse_mmmu_multi_choice_response,
 )
+from loguru import logger as eval_logger
+from PIL import Image, ImageDraw, ImageFont
 
 
 def add_order_label(image, label, font_size=40):

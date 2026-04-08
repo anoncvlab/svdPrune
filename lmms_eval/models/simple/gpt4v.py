@@ -4,9 +4,6 @@ from typing import List, Tuple, Union
 
 import numpy as np
 from accelerate import Accelerator, DistributedType
-from openai import AzureOpenAI, OpenAI
-from tqdm import tqdm
-
 from lmms_eval.api.instance import Instance
 from lmms_eval.api.model import lmms
 from lmms_eval.api.registry import register_model
@@ -15,6 +12,8 @@ from lmms_eval.models.model_utils.media_encoder import (
     encode_image_to_base64,
     encode_image_to_base64_with_size_limit,
 )
+from openai import AzureOpenAI, OpenAI
+from tqdm import tqdm
 
 VideoReader, _ = optional_import("decord", "VideoReader")
 cpu, _ = optional_import("decord", "cpu")

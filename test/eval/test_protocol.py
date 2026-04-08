@@ -5,9 +5,6 @@ including construction, media extraction, and HuggingFace format conversion.
 """
 
 import pytest
-from PIL import Image
-from pydantic import ValidationError
-
 from lmms_eval.protocol import (
     ChatAudioContent,
     ChatImageContent,
@@ -16,6 +13,8 @@ from lmms_eval.protocol import (
     ChatTextContent,
     ChatVideoContent,
 )
+from PIL import Image
+from pydantic import ValidationError
 
 
 @pytest.fixture

@@ -3,9 +3,8 @@ import random
 import re
 from collections import Counter, defaultdict
 
-from loguru import logger as eval_logger
-
 from lmms_eval.tasks._task_utils.file_utils import generate_submission_file
+from loguru import logger as eval_logger
 
 PROMPT = {
     "task_instructions": [

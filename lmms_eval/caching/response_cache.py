@@ -41,10 +41,9 @@ from functools import partial
 from glob import glob
 from typing import Any, Dict, List, Optional, Union
 
-from loguru import logger as eval_logger
-
 from lmms_eval.api.instance import GenerationResult, Instance
 from lmms_eval.caching.fs_detect import FsType, detect_fs_type, find_local_scratch
+from loguru import logger as eval_logger
 
 CACHE_RELEVANT_KEYS = frozenset(
     {

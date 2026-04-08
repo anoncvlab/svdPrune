@@ -4,10 +4,9 @@ import os
 import sys
 from pathlib import Path
 
+import lmms_eval.tasks._task_utils.file_utils as file_utils
 import yaml
 from loguru import logger as eval_logger
-
-import lmms_eval.tasks._task_utils.file_utils as file_utils
 
 # with open(Path(__file__).parent / "_default_template.yaml", "r") as f:
 #     raw_data = f.readlines()

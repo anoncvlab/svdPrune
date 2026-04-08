@@ -8,11 +8,6 @@ from urllib.parse import unquote
 import numpy as np
 from accelerate import Accelerator, DistributedType
 from dotenv import load_dotenv
-from loguru import logger as eval_logger
-from openai import AzureOpenAI, OpenAI
-from PIL import Image
-from tqdm import tqdm
-
 from lmms_eval.api.instance import GenerationResult, Instance, TokenCounts
 from lmms_eval.api.model import lmms
 from lmms_eval.api.registry import register_model
@@ -29,6 +24,10 @@ from lmms_eval.models.model_utils.media_encoder import (
     encode_image_to_base64_with_size_limit,
 )
 from lmms_eval.models.model_utils.usage_metrics import is_budget_exceeded, log_usage
+from loguru import logger as eval_logger
+from openai import AzureOpenAI, OpenAI
+from PIL import Image
+from tqdm import tqdm
 
 try:
     from openai import DefaultHttpxClient

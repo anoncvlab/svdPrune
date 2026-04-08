@@ -7,12 +7,11 @@ from pathlib import Path
 import numpy as np
 import requests
 import yaml
+from lmms_eval.tasks._task_utils.file_utils import generate_submission_file
+from lmms_eval.tasks.capability.prompt import Prompts
 from loguru import logger as eval_logger
 from PIL import Image
 from tqdm import tqdm
-
-from lmms_eval.tasks._task_utils.file_utils import generate_submission_file
-from lmms_eval.tasks.capability.prompt import Prompts
 
 with open(Path(__file__).parent / "_default_template_yaml", "r") as f:
     raw_data = f.readlines()

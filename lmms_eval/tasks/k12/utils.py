@@ -2,9 +2,8 @@ import os
 from pathlib import Path
 
 import yaml
-from loguru import logger as eval_logger
-
 from lmms_eval.llm_judge import ServerConfig, get_server
+from loguru import logger as eval_logger
 
 # Load config from k12.yaml
 with open(Path(__file__).parent / "k12.yaml", "r") as f:

@@ -3,9 +3,6 @@ import os
 from pathlib import Path
 
 import yaml
-from loguru import logger as eval_logger
-from PIL import Image
-
 from lmms_eval.tasks._task_utils.file_utils import generate_submission_file
 from lmms_eval.tasks.mmsearch.constants import *
 from lmms_eval.tasks.mmsearch.prompts.prompt import *
@@ -18,6 +15,8 @@ from lmms_eval.tasks.mmsearch.utils.image_utils import pil_image_to_bytes
 from lmms_eval.tasks.mmsearch.utils.lmms_eval_utils import *
 from lmms_eval.tasks.mmsearch.utils.prompt_utils import *
 from lmms_eval.tasks.mmsearch.utils.utils import *
+from loguru import logger as eval_logger
+from PIL import Image
 
 with open(Path(__file__).parent / "mmsearch.yaml", "r") as f:
     raw_data = f.readlines()

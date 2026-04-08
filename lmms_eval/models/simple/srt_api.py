@@ -6,6 +6,10 @@ from typing import List, Tuple
 import numpy as np
 from accelerate import Accelerator, DistributedType
 from decord import VideoReader, cpu
+from lmms_eval.api.instance import Instance
+from lmms_eval.api.model import lmms
+from lmms_eval.api.registry import register_model
+from lmms_eval.models.model_utils.media_encoder import encode_image_to_base64
 from loguru import logger as eval_logger
 from openai import AsyncOpenAI, OpenAI
 from PIL import Image
@@ -15,11 +19,6 @@ from sglang.test.test_utils import (
     popen_launch_server,
 )
 from tqdm import tqdm
-
-from lmms_eval.api.instance import Instance
-from lmms_eval.api.model import lmms
-from lmms_eval.api.registry import register_model
-from lmms_eval.models.model_utils.media_encoder import encode_image_to_base64
 
 NUM_SECONDS_TO_SLEEP = 5
 

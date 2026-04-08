@@ -9,13 +9,12 @@ from accelerate import Accelerator, DistributedType, InitProcessGroupKwargs
 from accelerate.state import AcceleratorState
 from decord import VideoReader, cpu
 from huggingface_hub import snapshot_download
-from loguru import logger as eval_logger
-from tqdm import tqdm
-
 from lmms_eval.api.instance import Instance
 from lmms_eval.api.model import lmms
 from lmms_eval.api.registry import register_model
 from lmms_eval.models.model_utils.load_video import read_video
+from loguru import logger as eval_logger
+from tqdm import tqdm
 
 try:
     from llamavid.constants import (
@@ -26,6 +25,7 @@ try:
     )
     from llamavid.conversation import SeparatorStyle, conv_templates
     from llamavid.model.builder import load_pretrained_model
+
     from llava.mm_utils import (
         KeywordsStoppingCriteria,
         get_model_name_from_path,

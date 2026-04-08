@@ -7,13 +7,12 @@ import torch
 import torchvision.transforms as transforms
 from accelerate import Accelerator, DistributedType, InitProcessGroupKwargs
 from accelerate.state import AcceleratorState
-from PIL import Image
-from tqdm import tqdm
-from transformers import AutoModel, AutoTokenizer
-
 from lmms_eval.api.instance import Instance
 from lmms_eval.api.model import lmms
 from lmms_eval.api.registry import register_model
+from PIL import Image
+from tqdm import tqdm
+from transformers import AutoModel, AutoTokenizer
 
 pattern = re.compile(r"[A-Z]")
 

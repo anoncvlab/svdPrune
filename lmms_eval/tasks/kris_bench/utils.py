@@ -39,9 +39,6 @@ from io import BytesIO
 from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
-from loguru import logger as eval_logger
-from PIL import Image
-
 from lmms_eval.tasks.kris_bench.prompt import (
     prompt_abnormal_instruction_following,
     prompt_consist,
@@ -54,6 +51,8 @@ from lmms_eval.tasks.kris_bench.prompt import (
     prompt_quality,
     prompt_view_instruction_following,
 )
+from loguru import logger as eval_logger
+from PIL import Image
 
 # -----------------------------------------------------------------------------
 # Score scaling

@@ -2,7 +2,6 @@ from pathlib import Path
 
 import pandas as pd
 import yaml
-
 from lmms_eval.tasks.mathvista.mathvista_evals import MathVistaEvaluator
 
 with open(Path(__file__).parent / "mathvista.yaml", "r") as f:

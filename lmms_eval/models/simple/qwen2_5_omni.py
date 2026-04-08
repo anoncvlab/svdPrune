@@ -4,12 +4,6 @@ import librosa
 import numpy as np
 import torch
 from accelerate import Accelerator, DistributedType
-from loguru import logger as eval_logger
-from moviepy import VideoFileClip
-from PIL import Image
-from tqdm import tqdm
-from transformers import Qwen2_5OmniForConditionalGeneration, Qwen2_5OmniProcessor
-
 from lmms_eval import utils
 from lmms_eval.api.instance import Instance
 from lmms_eval.api.model import lmms
@@ -17,6 +11,11 @@ from lmms_eval.api.registry import register_model
 from lmms_eval.models.model_utils.audio_processing import split_audio
 from lmms_eval.models.model_utils.load_video import read_video
 from lmms_eval.models.model_utils.media_encoder import encode_image_to_base64
+from loguru import logger as eval_logger
+from moviepy import VideoFileClip
+from PIL import Image
+from tqdm import tqdm
+from transformers import Qwen2_5OmniForConditionalGeneration, Qwen2_5OmniProcessor
 
 try:
     from qwen_omni_utils import process_mm_info

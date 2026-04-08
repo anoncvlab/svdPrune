@@ -6,9 +6,8 @@ from pathlib import Path
 from typing import Any, Dict
 
 import yaml
-from loguru import logger as eval_logger
-
 from lmms_eval.llm_judge import ServerConfig, get_server
+from loguru import logger as eval_logger
 
 hf_home = os.getenv("HF_HOME", "~/.cache/huggingface")
 

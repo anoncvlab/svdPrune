@@ -8,16 +8,16 @@ import numpy as np
 
 # Related third-party imports
 from accelerate import Accelerator
-from loguru import logger as eval_logger
-from openai import OpenAI
-from PIL import Image
-from tqdm import tqdm
 
 # Local application/library specific imports
 from lmms_eval.api.model import lmms
 from lmms_eval.api.registry import register_model
 from lmms_eval.imports import optional_import
 from lmms_eval.models.model_utils.media_encoder import encode_image_to_base64
+from loguru import logger as eval_logger
+from openai import OpenAI
+from PIL import Image
+from tqdm import tqdm
 
 # Conditional imports
 VideoReader, _has_decord = optional_import("decord", "VideoReader")

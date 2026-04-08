@@ -7,7 +7,6 @@ from pathlib import Path
 
 import requests
 import yaml
-
 from lmms_eval.llm_judge import ServerConfig, get_server
 from lmms_eval.tasks._task_utils.file_utils import generate_submission_file
 

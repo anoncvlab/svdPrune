@@ -9,12 +9,11 @@ import librosa
 import numpy as np
 import soundfile as sf
 from accelerate import Accelerator, DistributedType
-from openai import AzureOpenAI, OpenAI
-from tqdm import tqdm
-
 from lmms_eval.api.instance import Instance
 from lmms_eval.api.model import lmms
 from lmms_eval.api.registry import register_model
+from openai import AzureOpenAI, OpenAI
+from tqdm import tqdm
 
 try:
     from scipy import signal

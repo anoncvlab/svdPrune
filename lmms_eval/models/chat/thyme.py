@@ -6,10 +6,6 @@ import time
 from contextlib import contextmanager
 from typing import Any, Dict, Generator, List
 
-from loguru import logger as eval_logger
-from tqdm import tqdm
-from transformers.cache_utils import DynamicCache
-
 from lmms_eval import utils
 from lmms_eval.api.instance import GenerationResult, Instance, TokenCounts
 from lmms_eval.api.registry import register_model
@@ -24,6 +20,9 @@ from lmms_eval.models.model_utils.thyme.utils import (
 )
 from lmms_eval.models.simple.qwen2_5_vl import Qwen2_5_VL as Qwen2_5_VLSimple
 from lmms_eval.protocol import ChatMessages
+from loguru import logger as eval_logger
+from tqdm import tqdm
+from transformers.cache_utils import DynamicCache
 
 try:
     from qwen_vl_utils import process_vision_info

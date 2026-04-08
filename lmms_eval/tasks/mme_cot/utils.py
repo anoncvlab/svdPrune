@@ -5,11 +5,10 @@ import os
 import string
 
 import pandas as pd
-from loguru import logger as eval_logger
-from PIL import Image
-
 from lmms_eval.llm_judge import ServerConfig, get_server
 from lmms_eval.tasks._task_utils.file_utils import generate_submission_file
+from loguru import logger as eval_logger
+from PIL import Image
 
 dir_name = os.path.dirname(os.path.abspath(__file__))
 

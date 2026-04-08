@@ -10,7 +10,6 @@ Covers:
 """
 
 import pytest
-
 from lmms_eval.api.instance import (
     GenerationResult,
     Instance,

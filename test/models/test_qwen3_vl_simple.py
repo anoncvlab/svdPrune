@@ -4,7 +4,6 @@ from unittest.mock import patch
 
 import numpy as np
 import torch
-
 from lmms_eval.models.simple.qwen3_vl import Qwen3_VL
 
 

@@ -3,9 +3,8 @@ import random
 from collections import defaultdict
 
 import numpy as np
-from loguru import logger as eval_logger
-
 from lmms_eval.tasks._task_utils.file_utils import generate_submission_file
+from loguru import logger as eval_logger
 
 
 def doc_to_audio(doc):

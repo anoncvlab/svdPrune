@@ -20,11 +20,10 @@ from io import BytesIO
 from typing import Dict, Optional, Tuple
 
 import numpy as np
+from lmms_eval.tasks.imgedit.prompt import IMGEDIT_PROMPTS
 from loguru import logger as eval_logger
 from openai import OpenAI
 from PIL import Image
-
-from lmms_eval.tasks.imgedit.prompt import IMGEDIT_PROMPTS
 
 # Environment variable names for OpenAI API configuration
 IMGEDIT_API_KEY = os.getenv("IMGEDIT_API_KEY")

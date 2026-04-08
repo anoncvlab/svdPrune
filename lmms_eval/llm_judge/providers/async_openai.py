@@ -3,9 +3,8 @@ import os
 from typing import Dict, List, Optional, Union
 
 import aiohttp
-from loguru import logger as eval_logger
-
 from lmms_eval.models.model_utils.usage_metrics import log_usage
+from loguru import logger as eval_logger
 
 from ..base import AsyncServerInterface
 from ..protocol import Request, Response, ServerConfig

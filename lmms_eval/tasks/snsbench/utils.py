@@ -12,7 +12,6 @@ SNS-Bench-VL: Benchmarking Multimodal Large Language Models in Social Networking
 """
 
 import pandas as pd
-
 from lmms_eval.tasks.snsbench import metrics
 
 metrics_map = {

@@ -3,13 +3,12 @@ from typing import Dict, List, Optional, Tuple, Union
 
 import numpy as np
 import torch
-from loguru import logger as eval_logger
-from PIL import Image
-from tqdm import tqdm
-
 from lmms_eval.api.instance import Instance
 from lmms_eval.api.model import lmms
 from lmms_eval.api.registry import register_model
+from loguru import logger as eval_logger
+from PIL import Image
+from tqdm import tqdm
 
 try:
     from transformers import Sam3Model, Sam3Processor

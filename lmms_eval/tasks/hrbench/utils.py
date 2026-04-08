@@ -7,9 +7,8 @@ from pathlib import Path
 
 import pandas as pd
 import yaml
-from PIL import Image
-
 from lmms_eval.tasks.hrbench.hrbench_evals import HRBenchEval
+from PIL import Image
 
 with open(Path(__file__).parent / "hrbench.yaml", "r") as f:
     raw_data = f.readlines()

@@ -5,7 +5,6 @@ from typing import List, Optional, Tuple, Type, TypeVar
 
 import torch
 import torch.nn as nn
-
 from lmms_eval import utils
 from lmms_eval.api.instance import Instance
 

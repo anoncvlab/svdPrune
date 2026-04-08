@@ -4,10 +4,6 @@ from typing import List, Optional, Tuple, Union
 import torch
 from accelerate import Accelerator, DistributedType, InitProcessGroupKwargs
 from accelerate.state import AcceleratorState
-from loguru import logger
-from tqdm import tqdm
-from transformers import AutoTokenizer
-
 from lmms_eval.api.instance import Instance
 from lmms_eval.api.model import lmms
 from lmms_eval.api.registry import register_model
@@ -18,6 +14,9 @@ from lmms_eval.models.mplug_owl_video.processing_mplug_owl import (
     MplugOwlImageProcessor,
     MplugOwlProcessor,
 )
+from loguru import logger
+from tqdm import tqdm
+from transformers import AutoTokenizer
 
 eval_logger = logger
 

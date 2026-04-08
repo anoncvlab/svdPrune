@@ -4,6 +4,10 @@ import numpy as np
 import torch
 from accelerate import Accelerator, DistributedType
 from decord import VideoReader, cpu
+from lmms_eval import utils
+from lmms_eval.api.instance import Instance
+from lmms_eval.api.model import lmms
+from lmms_eval.api.registry import register_model
 from loguru import logger as eval_logger
 from PIL import Image
 from tqdm import tqdm
@@ -11,11 +15,6 @@ from transformers import (
     AutoModelForCausalLM,
     AutoProcessor,
 )
-
-from lmms_eval import utils
-from lmms_eval.api.instance import Instance
-from lmms_eval.api.model import lmms
-from lmms_eval.api.registry import register_model
 
 
 @register_model("videollama3")

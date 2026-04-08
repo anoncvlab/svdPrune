@@ -3,9 +3,6 @@ from typing import List
 
 import numpy as np
 import torch
-from loguru import logger as eval_logger
-from tqdm import tqdm
-
 from lmms_eval import utils
 from lmms_eval.api.instance import GenerationResult, Instance, TokenCounts
 from lmms_eval.api.registry import register_model
@@ -15,6 +12,8 @@ from lmms_eval.models.simple.llava_onevision1_5 import (
     Llava_OneVision1_5 as LlavaOneVisionSimple,
 )
 from lmms_eval.protocol import ChatMessages
+from loguru import logger as eval_logger
+from tqdm import tqdm
 
 process_vision_info, _ = optional_import("qwen_vl_utils", "process_vision_info")
 

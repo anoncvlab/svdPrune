@@ -9,16 +9,15 @@ import aiohttp
 import numpy as np
 import requests
 from accelerate import Accelerator
-from loguru import logger as eval_logger
-from scipy.io import wavfile
-from tqdm import tqdm
-from transformers import AutoProcessor
-
 from lmms_eval import utils
 from lmms_eval.api.instance import Instance
 from lmms_eval.api.model import lmms
 from lmms_eval.api.registry import register_model
 from lmms_eval.models.model_utils.audio_processing import downsample_audio
+from loguru import logger as eval_logger
+from scipy.io import wavfile
+from tqdm import tqdm
+from transformers import AutoProcessor
 
 # Model sampling rate
 SAMPLING_RATE = 16_000

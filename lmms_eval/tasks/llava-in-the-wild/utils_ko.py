@@ -6,9 +6,8 @@ from pathlib import Path
 
 import numpy as np
 import yaml
-from loguru import logger as eval_logger
-
 from lmms_eval.llm_judge import Request, ServerConfig, get_server
+from loguru import logger as eval_logger
 
 NUM_SECONDS_TO_SLEEP = 5
 

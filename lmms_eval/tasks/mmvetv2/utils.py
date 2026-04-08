@@ -5,10 +5,9 @@ from pathlib import Path
 
 import pandas as pd
 import yaml
+from lmms_eval.llm_judge import Request, ServerConfig, get_server
 from loguru import logger as eval_logger
 from PIL import Image, ImageDraw, ImageFont
-
-from lmms_eval.llm_judge import Request, ServerConfig, get_server
 
 
 def add_order_label(image, label, font_size=40):

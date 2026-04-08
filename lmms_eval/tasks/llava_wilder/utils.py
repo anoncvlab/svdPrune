@@ -6,11 +6,10 @@ from pathlib import Path
 
 import numpy as np
 import yaml
+from lmms_eval.llm_judge import Request, ServerConfig, get_server
 
 # Set up a logger
 from loguru import logger as eval_logger
-
-from lmms_eval.llm_judge import Request, ServerConfig, get_server
 
 NUM_SECONDS_TO_SLEEP = 5
 dir_path = os.path.dirname(os.path.realpath(__file__))

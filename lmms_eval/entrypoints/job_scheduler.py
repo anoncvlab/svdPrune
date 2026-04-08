@@ -14,13 +14,12 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, Optional
 
-from loguru import logger
-
 from lmms_eval.entrypoints.protocol import (
     EvaluateRequest,
     JobInfo,
     JobStatus,
 )
+from loguru import logger
 
 # =============================================================================
 # Job Scheduler

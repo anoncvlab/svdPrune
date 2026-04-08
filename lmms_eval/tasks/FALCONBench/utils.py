@@ -26,10 +26,9 @@ import requests
 import torch
 import yaml
 from decord import cpu
+from lmms_eval.tasks._task_utils.file_utils import generate_submission_file
 from loguru import logger as eval_logger
 from PIL import Image
-
-from lmms_eval.tasks._task_utils.file_utils import generate_submission_file
 
 SOCCERNET_PWD = os.getenv("SOCCERNET_PWD", "s0cc3rn3t")
 
