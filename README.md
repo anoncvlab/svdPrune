@@ -91,7 +91,7 @@ accelerate launch --num_processes=1 -m lmms_eval \
   --output_path ./output
 ```
 
-### LLM-layer pruning (keep 32 tokens after layer 4)
+### LLM-layer pruning (keep 32 tokens after layer 14)
 
 ```bash
 accelerate launch --num_processes=1 -m lmms_eval \
@@ -100,26 +100,12 @@ accelerate launch --num_processes=1 -m lmms_eval \
   --tasks pope \
   --batch_size 1 \
   --svd_token no \
-  --llm_layer 4 \
+  --llm_layer 14 \
   --svd_llm_token 32 \
   --log_samples --log_samples_suffix llm4_32tok \
   --output_path ./output
 ```
 
-### LLM-layer pruning (keep 32 tokens after layer 12)
-
-```bash
-accelerate launch --num_processes=1 -m lmms_eval \
-  --model llava \
-  --model_args pretrained="liuhaotian/llava-v1.5-7b,device_map=auto" \
-  --tasks pope \
-  --batch_size 1 \
-  --svd_token no \
-  --llm_layer 12 \
-  --svd_llm_token 32 \
-  --log_samples --log_samples_suffix llm12_32tok \
-  --output_path ./output
-```
 
 ### Combined: encoder + LLM-layer pruning
 
