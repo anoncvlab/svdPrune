@@ -6,20 +6,6 @@ Efficient vision token reduction for LLaVA models using SVD-based leverage score
 
 ## How It Works
 
-### SVD Leverage Score Pruning
-
-Given a set of vision token features $\mathbf{F} \in \mathbb{R}^{T \times D}$:
-
-1. Compute SVD: $\mathbf{F} = \mathbf{U} \mathbf{S} \mathbf{V}^T$
-2. Find rank $k$ capturing 99% of variance: $\sum_{i=1}^{k} s_i^2 \geq 0.99 \sum_{i=1}^{T} s_i^2$
-3. Compute leverage scores from the truncated left singular vectors:
-
-$$\ell_i = \frac{1}{k} \sum_{j=1}^{k} U_{ij}^2$$
-
-4. Keep the top-$M$ tokens by leverage score, preserving their original positional order.
-
-Tokens with high leverage scores contribute the most to the representation's variance and are therefore the most informative.
-
 ### Pruning Modes
 
 #### Mode 1: Encoder-Level Pruning (`--svd_token`)
