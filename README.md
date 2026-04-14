@@ -34,7 +34,7 @@ Specifically:
 ```bash
 # Clone the repository
 git clone <repo-url>
-cd lmms-eval_svd
+cd svdPrune
 
 # Install dependencies (Python >= 3.10 required)
 pip install -e .
