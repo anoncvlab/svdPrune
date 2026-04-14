@@ -2,7 +2,7 @@
 Authors: Yvon Apedo, Martyna Poreba, Michal Szczepanski, Samia Bouchafa 
 
 
-Efficient vision token reduction for LLaVA models using SVD-based leverage score pruning. Supports two pruning modes: **encoder-level** (before the MM projector) and **LLM-layer** (after N decoder layers), which can be used independently or combined.
+Efficient vision token reduction for LLaVA models using SVD-based leverage score pruning. Supports two pruning modes: **encoder-level** (before the projector) and **LLM-layer** (after N decoder layers), which can be used independently or combined.
 
 ## How It Works
 
