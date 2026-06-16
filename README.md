@@ -38,6 +38,7 @@ cd svdPrune
 
 # Install dependencies (Python >= 3.10 required)
 pip install -e .
+ & "~\python.exe" -m pip install -e "~\LLaVA" --no-deps 2>&1
 ```
 
 Key dependencies: `torch>=2.1.0`, `transformers>=4.39.2`, `accelerate>=0.29.1`
