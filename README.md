@@ -1,6 +1,7 @@
 # SVD-Prune: Spectral Vision Token Pruning under Extreme Compression
 Authors: Yvon Apedo, Martyna Poreba, Michal Szczepanski, Samia Bouchafa 
 ## WACV 2027
+![alt text](https://yvonapedo.github.io/svd-prune/images/pipeline.jpg)
 
 Efficient vision token reduction for LLaVA models using SVD-based leverage score pruning. Supports two pruning modes: **encoder-level** (before the projector) and **LLM-layer** (after N decoder layers), which can be used independently or combined.
 
