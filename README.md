@@ -4,7 +4,7 @@
 
 Yvon Apedo, Martyna Poreba, Michal Szczepanski, Samia Bouchafa
 
-<h2><b>WACV 2027</b></h2>
+<h2><b>WACV 2027 (Oral)</b></h2>
 
 </div>
  
