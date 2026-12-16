@@ -1,8 +1,8 @@
 # SVD-Prune: Spectral Vision Token Pruning under Extreme Compression
 Authors: Yvon Apedo, Martyna Poreba, Michal Szczepanski, Samia Bouchafa 
-## WACV 2027
-<p align="center"> <h3> <b> WACV 2027 </b> </h3>
-  </p>
+ 
+<h3 align="center"><b>WACV 2027</b></h3>
+
 <p align="center">
   <a href="https://arxiv.org/abs/2611.02284"><img src="https://img.shields.io/badge/Paper-arXiv%202026-red"></a>
   <!-- Replace "#" with the CVF Open Access link once the WACV proceedings are out -->
