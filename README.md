@@ -1,7 +1,8 @@
 # SVD-Prune: Spectral Vision Token Pruning under Extreme Compression
 Authors: Yvon Apedo, Martyna Poreba, Michal Szczepanski, Samia Bouchafa 
 ## WACV 2027
-
+<p align="center"> WACV 2027
+  </p>
 <p align="center">
   <a href="https://arxiv.org/abs/2611.02284"><img src="https://img.shields.io/badge/Paper-arXiv%202026-red"></a>
   <!-- Replace "#" with the CVF Open Access link once the WACV proceedings are out -->
@@ -137,6 +138,9 @@ When pruning is active, you will see log messages:
 | `LLaVA/llava/model/language_model/llava_llama.py` | Split forward pass with LLM-layer pruning |
 | `lmms_eval/__main__.py` | CLI argument parsing and environment variable setup |
 
+## Acknowledgements
+
+This project builds on [lmms-eval](https://github.com/EvolvingLMMs-Lab/lmms-eval) and [LLaVA](https://github.com/haotian-liu/LLaVA). We thank the authors for open-sourcing their code.
 
 ## Citation
 
