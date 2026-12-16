@@ -3,7 +3,7 @@ Authors: Yvon Apedo, Martyna Poreba, Michal Szczepanski, Samia Bouchafa
 ## WACV 2027
 ![alt text](https://yvonapedo.github.io/svd-prune/images/pipeline.jpg)
 
-Efficient vision token reduction for LLaVA models using SVD-based leverage score pruning. Supports two pruning modes: **encoder-level** (before the projector) and **LLM-layer** (after N decoder layers), which can be used independently or combined.
+Efficient vision token reduction for LLaVA models using SVD-based leverage score pruning. Supports two pruning modes: **encoder-level** (before the projector), **LLM-layer** (after N decoder layers) and **Hybrid** (both encoder and decoder), which can be used independently or combined.
 
 ## How It Works
 
@@ -95,7 +95,7 @@ accelerate launch --num_processes=1 -m lmms_eval \
 ```
 
 
-### Combined: encoder + LLM-layer pruning
+### Hybrid: encoder + LLM-layer pruning
 
 ```bash
 accelerate launch --num_processes=1 -m lmms_eval \
@@ -116,8 +116,7 @@ When pruning is active, you will see log messages:
 
 - Encoder-level: `[SVD PRUNING] Reducing vision tokens: 576 → 64 tokens (keeping top-64 by leverage score)`
 - LLM-layer: `[SVD LLM PRUNING] Pruned after layer 4: 611 → 99 tokens`
-
-If these messages do not appear, check that the arguments are correctly set (not `no`).
+ 
 
 ## File Structure
 
@@ -127,3 +126,17 @@ If these messages do not appear, check that the arguments are correctly set (not
 | `LLaVA/llava/model/llava_arch.py` | Vision token mask tracking; encoder-level pruning hook |
 | `LLaVA/llava/model/language_model/llava_llama.py` | Split forward pass with LLM-layer pruning |
 | `lmms_eval/__main__.py` | CLI argument parsing and environment variable setup |
+
+
+## Citation
+
+If you find SVD-Prune useful in your research, please cite:
+
+```bibtex
+@inproceedings{apedo2027svdprune,
+  title     = {SVD-Prune: Spectral Vision Token Pruning under Extreme Compression},
+  author    = {Apedo, Yvon and Poreba, Martyna and Szczepanski, Michal and Bouchafa, Samia},
+  booktitle = {Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
+  year      = {2027}
+}
+```
